@@ -1,0 +1,1982 @@
+{
+  "calls": {
+    "DELETE /api/public/annotation-queues/{queueId}/assignments": "annotationQueue(_:).assignments.delete",
+    "DELETE /api/public/annotation-queues/{queueId}/items/{itemId}": "annotationQueue(_:).item(_:).delete",
+    "DELETE /api/public/dataset-items/{id}": "datasetItems(_:).delete",
+    "DELETE /api/public/integrations/blob-storage/{id}": "integrations.blobStorage(_:).delete",
+    "DELETE /api/public/llm-connections/{id}": "llmConnections(_:).delete",
+    "DELETE /api/public/models/{id}": "models(_:).delete",
+    "DELETE /api/public/organizations/audit-log-export": "organizations.auditLogExport.delete",
+    "DELETE /api/public/organizations/llm-connections/{id}": "organizations.llmConnections(_:).delete",
+    "DELETE /api/public/organizations/memberships": "organizations.memberships.delete",
+    "DELETE /api/public/organizations/models/{id}": "organizations.models(_:).delete",
+    "DELETE /api/public/projects/{projectId}": "project(_:).delete",
+    "DELETE /api/public/projects/{projectId}/apiKeys/{apiKeyId}": "project(_:).apiKey(_:).delete",
+    "DELETE /api/public/projects/{projectId}/memberships": "project(_:).memberships.delete",
+    "DELETE /api/public/scim/Groups/{groupId}": "scim.group(_:).delete",
+    "DELETE /api/public/scim/Users/{userId}": "scim.user(_:).delete",
+    "DELETE /api/public/scores/{scoreId}": "score(_:).delete",
+    "DELETE /api/public/skills/{skillName}/versions/{skillVersion}": "skill(_:).version(_:).delete",
+    "DELETE /api/public/traces": "traces.delete",
+    "DELETE /api/public/traces/{traceId}": "trace(_:).delete",
+    "DELETE /api/public/unstable/dashboard-widgets/{widgetId}": "unstable.dashboardWidget(_:).delete",
+    "DELETE /api/public/unstable/dashboards/{dashboardId}": "unstable.dashboard(_:).delete",
+    "DELETE /api/public/unstable/dashboards/{dashboardId}/placements/{placementId}": "unstable.dashboard(_:).placement(_:).delete",
+    "DELETE /api/public/unstable/topic-maps/{mapId}": "unstable.topicMap(_:).delete",
+    "DELETE /api/public/v2/evaluation-rules/{evaluationRuleId}": "v2.evaluationRule(_:).delete",
+    "DELETE /api/public/v2/evaluators/{evaluatorId}": "v2.evaluator(_:).delete",
+    "DELETE /api/public/v2/prompts/{promptName}": "v2.prompt(_:).delete",
+    "GET /api/public/annotation-queues": "annotationQueues.list",
+    "GET /api/public/annotation-queues/{queueId}": "annotationQueue(_:).get",
+    "GET /api/public/annotation-queues/{queueId}/items": "annotationQueue(_:).items.list",
+    "GET /api/public/annotation-queues/{queueId}/items/{itemId}": "annotationQueue(_:).item(_:).get",
+    "GET /api/public/comments": "comments.list",
+    "GET /api/public/comments/{commentId}": "comment(_:).get",
+    "GET /api/public/dataset-items": "datasetItems.list",
+    "GET /api/public/dataset-items/{id}": "datasetItems(_:).get",
+    "GET /api/public/experiment-items": "experimentItems.list",
+    "GET /api/public/experiments": "experiments.list",
+    "GET /api/public/health": "health.get",
+    "GET /api/public/integrations/blob-storage": "integrations.blobStorage.list",
+    "GET /api/public/integrations/blob-storage/{id}": "integrations.blobStorage(_:).get",
+    "GET /api/public/llm-connections": "llmConnections.list",
+    "GET /api/public/media/{mediaId}": "media(_:).get",
+    "GET /api/public/models": "models.list",
+    "GET /api/public/models/{id}": "models(_:).get",
+    "GET /api/public/organizations/apiKeys": "organizations.apiKeys.list",
+    "GET /api/public/organizations/audit-log-export": "organizations.auditLogExport.get",
+    "GET /api/public/organizations/llm-connections": "organizations.llmConnections.list",
+    "GET /api/public/organizations/memberships": "organizations.memberships.list",
+    "GET /api/public/organizations/models": "organizations.models.list",
+    "GET /api/public/organizations/models/{id}": "organizations.models(_:).get",
+    "GET /api/public/organizations/projects": "organizations.projects.list",
+    "GET /api/public/projects": "projects.get",
+    "GET /api/public/projects/{projectId}/apiKeys": "project(_:).apiKeys.list",
+    "GET /api/public/projects/{projectId}/memberships": "project(_:).memberships.list",
+    "GET /api/public/scim/Groups": "scim.groups.list",
+    "GET /api/public/scim/Groups/{groupId}": "scim.group(_:).get",
+    "GET /api/public/scim/ResourceTypes": "scim.resourceTypes.list",
+    "GET /api/public/scim/Schemas": "scim.schemas.list",
+    "GET /api/public/scim/ServiceProviderConfig": "scim.serviceProviderConfig.get",
+    "GET /api/public/scim/Users": "scim.users.list",
+    "GET /api/public/scim/Users/{userId}": "scim.user(_:).get",
+    "GET /api/public/score-configs": "scoreConfigs.list",
+    "GET /api/public/score-configs/{configId}": "scoreConfig(_:).get",
+    "GET /api/public/skills": "skills.list",
+    "GET /api/public/skills/files/content": "skills.files.content.get",
+    "GET /api/public/skills/{skillName}": "skill(_:).get",
+    "GET /api/public/unstable/dashboard-widgets": "unstable.dashboardWidgets.list",
+    "GET /api/public/unstable/dashboard-widgets/{widgetId}": "unstable.dashboardWidget(_:).get",
+    "GET /api/public/unstable/dashboards": "unstable.dashboards.list",
+    "GET /api/public/unstable/dashboards/{dashboardId}": "unstable.dashboard(_:).get",
+    "GET /api/public/unstable/organizations/billable-units": "unstable.organizations.billableUnits.get",
+    "GET /api/public/unstable/topic-assignments": "unstable.topicAssignments.list",
+    "GET /api/public/unstable/topic-facets": "unstable.topicFacets.list",
+    "GET /api/public/unstable/topic-facets/{facetId}": "unstable.topicFacet(_:).get",
+    "GET /api/public/unstable/topic-maps": "unstable.topicMaps.list",
+    "GET /api/public/unstable/topic-maps/{mapId}": "unstable.topicMap(_:).get",
+    "GET /api/public/unstable/topic-summaries": "unstable.topicSummaries.list",
+    "GET /api/public/unstable/topics": "unstable.topics.list",
+    "GET /api/public/unstable/topics/{topicStableId}": "unstable.topic(_:).get",
+    "GET /api/public/v2/datasets": "v2.datasets.list",
+    "GET /api/public/v2/datasets/{datasetName}": "v2.dataset(_:).get",
+    "GET /api/public/v2/evaluation-rules": "v2.evaluationRules.list",
+    "GET /api/public/v2/evaluation-rules/{evaluationRuleId}": "v2.evaluationRule(_:).get",
+    "GET /api/public/v2/evaluators": "v2.evaluators.list",
+    "GET /api/public/v2/evaluators/{evaluatorId}": "v2.evaluator(_:).get",
+    "GET /api/public/v2/evaluators/{evaluatorId}/versions": "v2.evaluator(_:).versions.list",
+    "GET /api/public/v2/metrics": "v2.metrics.get",
+    "GET /api/public/v2/observations": "v2.observations.list",
+    "GET /api/public/v2/prompts": "v2.prompts.list",
+    "GET /api/public/v2/prompts/{promptName}": "v2.prompt(_:).get",
+    "GET /api/public/v3/prompts": "v3.prompts.list",
+    "GET /api/public/v3/scores": "v3.scores.list",
+    "PATCH /api/public/annotation-queues/{queueId}/items/{itemId}": "annotationQueue(_:).item(_:).update",
+    "PATCH /api/public/media/{mediaId}": "media(_:).update",
+    "PATCH /api/public/scim/Groups/{groupId}": "scim.group(_:).update",
+    "PATCH /api/public/scim/Users/{userId}": "scim.user(_:).update",
+    "PATCH /api/public/score-configs/{configId}": "scoreConfig(_:).update",
+    "PATCH /api/public/skills/{skillName}": "skill(_:).update",
+    "PATCH /api/public/skills/{skillName}/versions/{skillVersion}": "skill(_:).version(_:).update",
+    "PATCH /api/public/unstable/dashboard-widgets/{widgetId}": "unstable.dashboardWidget(_:).update",
+    "PATCH /api/public/unstable/dashboards/{dashboardId}": "unstable.dashboard(_:).update",
+    "PATCH /api/public/unstable/dashboards/{dashboardId}/placements/{placementId}": "unstable.dashboard(_:).placement(_:).update",
+    "PATCH /api/public/unstable/topic-facets/{facetId}": "unstable.topicFacet(_:).update",
+    "PATCH /api/public/unstable/topic-maps/{mapId}": "unstable.topicMap(_:).update",
+    "PATCH /api/public/v2/evaluation-rules/{evaluationRuleId}": "v2.evaluationRule(_:).update",
+    "PATCH /api/public/v2/evaluators/{evaluatorId}": "v2.evaluator(_:).update",
+    "PATCH /api/public/v2/prompts/{promptName}/versions/{version}": "v2.prompt(_:).version(_:).update",
+    "POST /api/public/annotation-queues": "annotationQueues.create",
+    "POST /api/public/annotation-queues/{queueId}/assignments": "annotationQueue(_:).assignments.create",
+    "POST /api/public/annotation-queues/{queueId}/items": "annotationQueue(_:).items.create",
+    "POST /api/public/comments": "comments.create",
+    "POST /api/public/dataset-items": "datasetItems.create",
+    "POST /api/public/feedback": "feedback.create",
+    "POST /api/public/media": "media.create",
+    "POST /api/public/models": "models.create",
+    "POST /api/public/otel/v1/traces": "otel.v1.traces.create",
+    "POST /api/public/projects": "projects.create",
+    "POST /api/public/projects/{projectId}/apiKeys": "project(_:).apiKeys.create",
+    "POST /api/public/scim/Groups": "scim.groups.create",
+    "POST /api/public/scim/Users": "scim.users.create",
+    "POST /api/public/score-configs": "scoreConfigs.create",
+    "POST /api/public/scores": "scores.create",
+    "POST /api/public/skills": "skills.create",
+    "POST /api/public/unstable/dashboard-widgets": "unstable.dashboardWidgets.create",
+    "POST /api/public/unstable/dashboards": "unstable.dashboards.create",
+    "POST /api/public/unstable/dashboards/{dashboardId}/placements": "unstable.dashboard(_:).placements.create",
+    "POST /api/public/unstable/topic-facets": "unstable.topicFacets.create",
+    "POST /api/public/unstable/topic-map-previews": "unstable.topicMapPreviews.create",
+    "POST /api/public/unstable/topic-maps": "unstable.topicMaps.create",
+    "POST /api/public/unstable/topic-maps/{mapId}/refresh": "unstable.topicMap(_:).refresh",
+    "POST /api/public/v2/datasets": "v2.datasets.create",
+    "POST /api/public/v2/evaluation-rules": "v2.evaluationRules.create",
+    "POST /api/public/v2/evaluators": "v2.evaluators.create",
+    "POST /api/public/v2/prompts": "v2.prompts.create",
+    "PUT /api/public/integrations/blob-storage": "integrations.blobStorage.upsert",
+    "PUT /api/public/llm-connections": "llmConnections.upsert",
+    "PUT /api/public/models/{id}": "models(_:).upsert",
+    "PUT /api/public/organizations/audit-log-export": "organizations.auditLogExport.upsert",
+    "PUT /api/public/organizations/llm-connections": "organizations.llmConnections.upsert",
+    "PUT /api/public/organizations/memberships": "organizations.memberships.upsert",
+    "PUT /api/public/organizations/models": "organizations.models.upsert",
+    "PUT /api/public/projects/{projectId}": "project(_:).update",
+    "PUT /api/public/projects/{projectId}/memberships": "project(_:).memberships.upsert",
+    "PUT /api/public/scim/Groups/{groupId}": "scim.group(_:).replace",
+    "PUT /api/public/scim/Users/{userId}": "scim.user(_:).replace"
+  },
+  "cases": {
+    "Langfuse.API.AnnotationQueues.Items.Request.Create.ObjectType": {
+      "OBSERVATION": "observation",
+      "SESSION": "session",
+      "TRACE": "trace"
+    },
+    "Langfuse.API.AnnotationQueues.Items.Request.Create.Status": {
+      "COMPLETED": "completed",
+      "PENDING": "pending"
+    },
+    "Langfuse.API.AnnotationQueues.Items.Request.ListQuery.Status": {
+      "COMPLETED": "completed",
+      "PENDING": "pending"
+    },
+    "Langfuse.API.AnnotationQueues.Items.Request.Update.Status": {
+      "COMPLETED": "completed",
+      "PENDING": "pending"
+    },
+    "Langfuse.API.DatasetItems.Request.Create.Status": {
+      "ACTIVE": "active",
+      "ARCHIVED": "archived"
+    },
+    "Langfuse.API.Feedback.Request.Create.TargetType": {
+      "cli": "cli",
+      "docs": "docs",
+      "mcp-tool": "mcpTool",
+      "other": "other",
+      "public-api": "publicApi",
+      "skill": "skill"
+    },
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.AuthType": {
+      "ACCESS_KEYS": "accessKeys",
+      "ROLE_ARN": "roleArn"
+    },
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.ExportFieldGroups": {
+      "basic": "basic",
+      "core": "core",
+      "io": "io",
+      "metadata": "metadata",
+      "metrics": "metrics",
+      "model": "model",
+      "prompt": "prompt",
+      "score_metadata": "scoreMetadata",
+      "score_provenance": "scoreProvenance",
+      "time": "time",
+      "tools": "tools",
+      "trace_context": "traceContext",
+      "usage": "usage"
+    },
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.ExportFrequency": {
+      "daily": "daily",
+      "every_20_minutes": "every20Minutes",
+      "hourly": "hourly",
+      "weekly": "weekly"
+    },
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.ExportMode": {
+      "FROM_CUSTOM_DATE": "fromCustomDate",
+      "FROM_TODAY": "fromToday",
+      "FULL_HISTORY": "fullHistory"
+    },
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.ExportSource": {
+      "LEGACY_TRACES_AND_ENRICHED_OBSERVATIONS": "legacyTracesAndEnrichedObservations",
+      "LEGACY_TRACES_OBSERVATIONS": "legacyTracesObservations",
+      "OBSERVATIONS_V2": "observationsV2"
+    },
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.FileType": {
+      "CSV": "csv",
+      "JSON": "json",
+      "JSONL": "jsonl",
+      "PARQUET": "parquet"
+    },
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.TypeValue": {
+      "AZURE_BLOB_STORAGE": "azureBlobStorage",
+      "GOOGLE_CLOUD_STORAGE": "googleCloudStorage",
+      "S3": "s3",
+      "S3_COMPATIBLE": "s3Compatible"
+    },
+    "Langfuse.API.LlmConnections.Request.Upsert.Adapter": {
+      "anthropic": "anthropic",
+      "azure": "azure",
+      "bedrock": "bedrock",
+      "google-ai-studio": "googleAiStudio",
+      "google-vertex-ai": "googleVertexAi",
+      "openai": "openai"
+    },
+    "Langfuse.API.Media.Request.Create.ContentType": {
+      "application/gzip": "applicationGzip",
+      "application/javascript": "applicationJavascript",
+      "application/json": "applicationJson",
+      "application/msword": "applicationMsword",
+      "application/octet-stream": "applicationOctetStream",
+      "application/pdf": "applicationPdf",
+      "application/rtf": "applicationRtf",
+      "application/vnd.apache.parquet": "applicationVndApacheParquet",
+      "application/vnd.ms-excel": "applicationVndMsExcel",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation": "applicationVndOpenxmlformatsOfficedocumentPresentationmlPresentation",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "applicationVndOpenxmlformatsOfficedocumentSpreadsheetmlSheet",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "applicationVndOpenxmlformatsOfficedocumentWordprocessingmlDocument",
+      "application/x-7z-compressed": "applicationX7ZCompressed",
+      "application/x-ndjson": "applicationXNdjson",
+      "application/x-tar": "applicationXTar",
+      "application/x-yaml": "applicationXYaml",
+      "application/xml": "applicationXml",
+      "application/zip": "applicationZip",
+      "audio/aac": "audioAac",
+      "audio/flac": "audioFlac",
+      "audio/mp3": "audioMp3",
+      "audio/mp4": "audioMp4",
+      "audio/mpeg": "audioMpeg",
+      "audio/oga": "audioOga",
+      "audio/ogg": "audioOgg",
+      "audio/opus": "audioOpus",
+      "audio/wav": "audioWav",
+      "audio/webm": "audioWebm",
+      "image/avif": "imageAvif",
+      "image/bmp": "imageBmp",
+      "image/gif": "imageGif",
+      "image/heic": "imageHeic",
+      "image/jpeg": "imageJpeg",
+      "image/jpg": "imageJpg",
+      "image/png": "imagePng",
+      "image/svg+xml": "imageSvgXml",
+      "image/tiff": "imageTiff",
+      "image/webp": "imageWebp",
+      "text/css": "textCss",
+      "text/csv": "textCsv",
+      "text/html": "textHtml",
+      "text/markdown": "textMarkdown",
+      "text/plain": "textPlain",
+      "text/x-python": "textXPython",
+      "text/x-typescript": "textXTypescript",
+      "video/mp4": "videoMp4",
+      "video/mpeg": "videoMpeg",
+      "video/ogg": "videoOgg",
+      "video/quicktime": "videoQuicktime",
+      "video/webm": "videoWebm",
+      "video/x-matroska": "videoXMatroska",
+      "video/x-msvideo": "videoXMsvideo"
+    },
+    "Langfuse.API.Models.Request.Create.TokenizerId": {
+      "claude": "claude",
+      "openai": "openai"
+    },
+    "Langfuse.API.Models.Request.Create.Unit": {
+      "CHARACTERS": "characters",
+      "IMAGES": "images",
+      "MILLISECONDS": "milliseconds",
+      "REQUESTS": "requests",
+      "SECONDS": "seconds",
+      "TOKENS": "tokens"
+    },
+    "Langfuse.API.Models.Request.ListQuery.Scope": {
+      "LANGFUSE": "langfuse",
+      "ORGANIZATION": "organization",
+      "PROJECT": "project"
+    },
+    "Langfuse.API.Models.Request.Upsert.TokenizerId": {
+      "claude": "claude",
+      "openai": "openai"
+    },
+    "Langfuse.API.Models.Request.Upsert.Unit": {
+      "CHARACTERS": "characters",
+      "IMAGES": "images",
+      "MILLISECONDS": "milliseconds",
+      "REQUESTS": "requests",
+      "SECONDS": "seconds",
+      "TOKENS": "tokens"
+    },
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.AuthType": {
+      "ACCESS_KEYS": "accessKeys",
+      "ROLE_ARN": "roleArn"
+    },
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.ExportFieldGroups": {
+      "audit_query_details": "auditQueryDetails",
+      "audit_snapshots": "auditSnapshots"
+    },
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.ExportFrequency": {
+      "daily": "daily",
+      "every_20_minutes": "every20Minutes",
+      "hourly": "hourly",
+      "weekly": "weekly"
+    },
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.ExportMode": {
+      "FROM_CUSTOM_DATE": "fromCustomDate",
+      "FROM_TODAY": "fromToday",
+      "FULL_HISTORY": "fullHistory"
+    },
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.FileType": {
+      "CSV": "csv",
+      "JSON": "json",
+      "JSONL": "jsonl",
+      "PARQUET": "parquet"
+    },
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.TypeValue": {
+      "AZURE_BLOB_STORAGE": "azureBlobStorage",
+      "GOOGLE_CLOUD_STORAGE": "googleCloudStorage",
+      "S3": "s3",
+      "S3_COMPATIBLE": "s3Compatible"
+    },
+    "Langfuse.API.Organizations.LlmConnections.Request.Upsert.Adapter": {
+      "anthropic": "anthropic",
+      "azure": "azure",
+      "bedrock": "bedrock",
+      "google-ai-studio": "googleAiStudio",
+      "google-vertex-ai": "googleVertexAi",
+      "openai": "openai"
+    },
+    "Langfuse.API.Organizations.Memberships.Request.Upsert.Role": {
+      "ADMIN": "admin",
+      "MEMBER": "member",
+      "OWNER": "owner",
+      "VIEWER": "viewer"
+    },
+    "Langfuse.API.Organizations.Models.Request.ListQuery.Scope": {
+      "ALL": "all",
+      "LANGFUSE": "langfuse",
+      "ORGANIZATION": "organization"
+    },
+    "Langfuse.API.Projects.Memberships.Request.Upsert.Role": {
+      "ADMIN": "admin",
+      "MEMBER": "member",
+      "OWNER": "owner",
+      "VIEWER": "viewer"
+    },
+    "Langfuse.API.ScoreConfigs.Request.Create.DataType": {
+      "BOOLEAN": "boolean",
+      "CATEGORICAL": "categorical",
+      "NUMERIC": "numeric",
+      "TEXT": "text"
+    },
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Create.ChartType": {
+      "AREA_TIME_SERIES": "areaTimeSeries",
+      "BAR_TIME_SERIES": "barTimeSeries",
+      "HISTOGRAM": "histogram",
+      "HORIZONTAL_BAR": "horizontalBar",
+      "LINE_TIME_SERIES": "lineTimeSeries",
+      "NUMBER": "number",
+      "PIE": "pie",
+      "PIVOT_TABLE": "pivotTable",
+      "VERTICAL_BAR": "verticalBar"
+    },
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Create.View": {
+      "billable-units": "billableUnits",
+      "observations": "observations",
+      "scores-boolean": "scoresBoolean",
+      "scores-categorical": "scoresCategorical",
+      "scores-numeric": "scoresNumeric"
+    },
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Update.ChartType": {
+      "AREA_TIME_SERIES": "areaTimeSeries",
+      "BAR_TIME_SERIES": "barTimeSeries",
+      "HISTOGRAM": "histogram",
+      "HORIZONTAL_BAR": "horizontalBar",
+      "LINE_TIME_SERIES": "lineTimeSeries",
+      "NUMBER": "number",
+      "PIE": "pie",
+      "PIVOT_TABLE": "pivotTable",
+      "VERTICAL_BAR": "verticalBar"
+    },
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Update.View": {
+      "billable-units": "billableUnits",
+      "observations": "observations",
+      "scores-boolean": "scoresBoolean",
+      "scores-categorical": "scoresCategorical",
+      "scores-numeric": "scoresNumeric"
+    },
+    "Langfuse.API.Unstable.Organizations.BillableUnits.Request.GetQuery.Granularity": {
+      "day": "day",
+      "hour": "hour",
+      "month": "month",
+      "week": "week"
+    },
+    "Langfuse.API.Unstable.TopicAssignments.Request.ListQuery.MapKind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.API.Unstable.TopicAssignments.Request.ListQuery.OrderBy": {
+      "timestamp.asc": "timestampAsc",
+      "timestamp.desc": "timestampDesc"
+    },
+    "Langfuse.API.Unstable.TopicMaps.Request.ListQuery.Kind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.API.Unstable.TopicSummaries.Request.ListQuery.MapKind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.API.Unstable.TopicSummaries.Request.ListQuery.OrderBy": {
+      "timestamp.asc": "timestampAsc",
+      "timestamp.desc": "timestampDesc"
+    },
+    "Langfuse.API.Unstable.Topics.Request.GetQuery.MapKind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.API.Unstable.Topics.Request.ListQuery.MapKind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.API.Unstable.Topics.Request.ListQuery.OrderBy": {
+      "name.asc": "nameAsc",
+      "name.desc": "nameDesc",
+      "traceCount.asc": "traceCountAsc",
+      "traceCount.desc": "traceCountDesc"
+    },
+    "Langfuse.API.V2.EvaluationRules.Request.Create.Target": {
+      "observation": "observation",
+      "trace": "trace"
+    },
+    "Langfuse.API.V2.Observations.Request.ListQuery.Level": {
+      "DEBUG": "debug",
+      "DEFAULT": "default",
+      "ERROR": "error",
+      "WARNING": "warning"
+    },
+    "Langfuse.AnnotationQueueItem.ObjectType": {
+      "OBSERVATION": "observation",
+      "SESSION": "session",
+      "TRACE": "trace"
+    },
+    "Langfuse.AnnotationQueueItem.Status": {
+      "COMPLETED": "completed",
+      "PENDING": "pending"
+    },
+    "Langfuse.AuditLogExportResponse.AuthType": {
+      "ACCESS_KEYS": "accessKeys",
+      "ROLE_ARN": "roleArn"
+    },
+    "Langfuse.AuditLogExportResponse.ExportFieldGroups": {
+      "audit_query_details": "auditQueryDetails",
+      "audit_snapshots": "auditSnapshots"
+    },
+    "Langfuse.AuditLogExportResponse.ExportFrequency": {
+      "daily": "daily",
+      "every_20_minutes": "every20Minutes",
+      "hourly": "hourly",
+      "weekly": "weekly"
+    },
+    "Langfuse.AuditLogExportResponse.ExportMode": {
+      "FROM_CUSTOM_DATE": "fromCustomDate",
+      "FROM_TODAY": "fromToday",
+      "FULL_HISTORY": "fullHistory"
+    },
+    "Langfuse.AuditLogExportResponse.FileType": {
+      "CSV": "csv",
+      "JSON": "json",
+      "JSONL": "jsonl",
+      "PARQUET": "parquet"
+    },
+    "Langfuse.AuditLogExportResponse.SyncStatus": {
+      "disabled": "disabled",
+      "error": "error",
+      "idle": "idle",
+      "queued": "queued",
+      "running": "running",
+      "up_to_date": "upToDate"
+    },
+    "Langfuse.AuditLogExportResponse.TypeValue": {
+      "AZURE_BLOB_STORAGE": "azureBlobStorage",
+      "GOOGLE_CLOUD_STORAGE": "googleCloudStorage",
+      "S3": "s3",
+      "S3_COMPATIBLE": "s3Compatible"
+    },
+    "Langfuse.BlobStorageIntegrationResponse.AuthType": {
+      "ACCESS_KEYS": "accessKeys",
+      "ROLE_ARN": "roleArn"
+    },
+    "Langfuse.BlobStorageIntegrationResponse.ExportFieldGroups": {
+      "basic": "basic",
+      "core": "core",
+      "io": "io",
+      "metadata": "metadata",
+      "metrics": "metrics",
+      "model": "model",
+      "prompt": "prompt",
+      "score_metadata": "scoreMetadata",
+      "score_provenance": "scoreProvenance",
+      "time": "time",
+      "tools": "tools",
+      "trace_context": "traceContext",
+      "usage": "usage"
+    },
+    "Langfuse.BlobStorageIntegrationResponse.ExportFrequency": {
+      "daily": "daily",
+      "every_20_minutes": "every20Minutes",
+      "hourly": "hourly",
+      "weekly": "weekly"
+    },
+    "Langfuse.BlobStorageIntegrationResponse.ExportMode": {
+      "FROM_CUSTOM_DATE": "fromCustomDate",
+      "FROM_TODAY": "fromToday",
+      "FULL_HISTORY": "fullHistory"
+    },
+    "Langfuse.BlobStorageIntegrationResponse.ExportSource": {
+      "LEGACY_TRACES_AND_ENRICHED_OBSERVATIONS": "legacyTracesAndEnrichedObservations",
+      "LEGACY_TRACES_OBSERVATIONS": "legacyTracesObservations",
+      "OBSERVATIONS_V2": "observationsV2"
+    },
+    "Langfuse.BlobStorageIntegrationResponse.FileType": {
+      "CSV": "csv",
+      "JSON": "json",
+      "JSONL": "jsonl",
+      "PARQUET": "parquet"
+    },
+    "Langfuse.BlobStorageIntegrationResponse.TypeValue": {
+      "AZURE_BLOB_STORAGE": "azureBlobStorage",
+      "GOOGLE_CLOUD_STORAGE": "googleCloudStorage",
+      "S3": "s3",
+      "S3_COMPATIBLE": "s3Compatible"
+    },
+    "Langfuse.BlobStorageIntegrationStatusResponse.SyncStatus": {
+      "disabled": "disabled",
+      "error": "error",
+      "idle": "idle",
+      "queued": "queued",
+      "running": "running",
+      "up_to_date": "upToDate"
+    },
+    "Langfuse.ChatMessageWithPlaceholders": {
+      "ChatMessage": "chatMessage",
+      "PlaceholderMessage": "placeholderMessage"
+    },
+    "Langfuse.Comment.ObjectType": {
+      "OBSERVATION": "observation",
+      "PROMPT": "prompt",
+      "SESSION": "session",
+      "TRACE": "trace"
+    },
+    "Langfuse.CreateChatPromptRequest.TypeValue": {
+      "chat": "chat"
+    },
+    "Langfuse.CreateEvaluatorRequest": {
+      "object(type=code)": "createCodeEvaluatorRequest",
+      "object(type=decision_model)": "createDecisionModelEvaluatorRequest",
+      "object(type=llm_as_judge)": "createLlmAsJudgeEvaluatorRequest"
+    },
+    "Langfuse.CreateEvaluatorRequest.CreateCodeEvaluatorRequest.SourceCodeLanguage": {
+      "PYTHON": "python",
+      "TYPESCRIPT": "typescript"
+    },
+    "Langfuse.CreateEvaluatorRequest.CreateCodeEvaluatorRequest.TypeValue": {
+      "code": "code"
+    },
+    "Langfuse.CreateEvaluatorRequest.CreateDecisionModelEvaluatorRequest.TypeValue": {
+      "decision_model": "decisionModel"
+    },
+    "Langfuse.CreateEvaluatorRequest.CreateLlmAsJudgeEvaluatorRequest.TypeValue": {
+      "llm_as_judge": "llmAsJudge"
+    },
+    "Langfuse.CreatePromptRequest": {
+      "CreateChatPromptRequest": "createChatPromptRequest",
+      "CreateTextPromptRequest": "createTextPromptRequest"
+    },
+    "Langfuse.CreateScoreBatchResponse.Message": {
+      "Accepted": "accepted"
+    },
+    "Langfuse.CreateScoreRequest.DataType": {
+      "BOOLEAN": "boolean",
+      "CATEGORICAL": "categorical",
+      "CORRECTION": "correction",
+      "NUMERIC": "numeric",
+      "TEXT": "text"
+    },
+    "Langfuse.CreateScoreRequest.Source": {
+      "ANNOTATION": "annotation",
+      "API": "api"
+    },
+    "Langfuse.CreateScoreValue": {
+      "number": "number",
+      "string": "text"
+    },
+    "Langfuse.CreateScoresResponse": {
+      "CreateScoreBatchResponse": "createScoreBatchResponse",
+      "CreateScoreBatchResults": "createScoreBatchResults"
+    },
+    "Langfuse.DatasetItem.Status": {
+      "ACTIVE": "active",
+      "ARCHIVED": "archived"
+    },
+    "Langfuse.DatasetItemMediaReference.Field": {
+      "expectedOutput": "expectedOutput",
+      "input": "input",
+      "metadata": "metadata"
+    },
+    "Langfuse.DecisionModelEntry": {
+      "any[]": "list",
+      "boolean": "flag",
+      "number": "number",
+      "object": "object",
+      "string": "text"
+    },
+    "Langfuse.DecisionModelQuestion": {
+      "object(type=boolean)": "decisionModelBooleanQuestion",
+      "object(type=choice)": "decisionModelChoiceQuestion",
+      "object(type=score)": "decisionModelScoreQuestion"
+    },
+    "Langfuse.DecisionModelQuestion.DecisionModelBooleanQuestion.TypeValue": {
+      "boolean": "boolean"
+    },
+    "Langfuse.DecisionModelQuestion.DecisionModelChoiceQuestion.TypeValue": {
+      "choice": "choice"
+    },
+    "Langfuse.DecisionModelQuestion.DecisionModelScoreQuestion.TypeValue": {
+      "score": "score"
+    },
+    "Langfuse.EvaluationRuleFilter": {
+      "object(type=arrayOptions)": "arrayOptionsEvaluationRuleFilter",
+      "object(type=boolean)": "booleanEvaluationRuleFilter",
+      "object(type=categoryOptions)": "categoryOptionsEvaluationRuleFilter",
+      "object(type=datetime)": "dateTimeEvaluationRuleFilter",
+      "object(type=null,value=)": "nullEvaluationRuleFilter",
+      "object(type=number)": "numberEvaluationRuleFilter",
+      "object(type=numberObject)": "numberObjectEvaluationRuleFilter",
+      "object(type=string)": "stringEvaluationRuleFilter",
+      "object(type=stringObject)": "stringObjectEvaluationRuleFilter",
+      "object(type=stringOptions)": "stringOptionsEvaluationRuleFilter"
+    },
+    "Langfuse.EvaluationRuleFilter.ArrayOptionsEvaluationRuleFilter.Operator": {
+      "all of": "allOf",
+      "any of": "anyOf",
+      "none of": "noneOf"
+    },
+    "Langfuse.EvaluationRuleFilter.ArrayOptionsEvaluationRuleFilter.TypeValue": {
+      "arrayOptions": "arrayOptions"
+    },
+    "Langfuse.EvaluationRuleFilter.BooleanEvaluationRuleFilter.TypeValue": {
+      "boolean": "boolean"
+    },
+    "Langfuse.EvaluationRuleFilter.CategoryOptionsEvaluationRuleFilter.Operator": {
+      "any of": "anyOf",
+      "none of": "noneOf"
+    },
+    "Langfuse.EvaluationRuleFilter.CategoryOptionsEvaluationRuleFilter.TypeValue": {
+      "categoryOptions": "categoryOptions"
+    },
+    "Langfuse.EvaluationRuleFilter.DateTimeEvaluationRuleFilter.TypeValue": {
+      "datetime": "datetime"
+    },
+    "Langfuse.EvaluationRuleFilter.NullEvaluationRuleFilter.Operator": {
+      "is not null": "isNotNull",
+      "is null": "isNull"
+    },
+    "Langfuse.EvaluationRuleFilter.NullEvaluationRuleFilter.TypeValue": {
+      "null": "null"
+    },
+    "Langfuse.EvaluationRuleFilter.NumberEvaluationRuleFilter.TypeValue": {
+      "number": "number"
+    },
+    "Langfuse.EvaluationRuleFilter.NumberObjectEvaluationRuleFilter.TypeValue": {
+      "numberObject": "numberObject"
+    },
+    "Langfuse.EvaluationRuleFilter.StringEvaluationRuleFilter.Operator": {
+      "=": "empty",
+      "contains": "contains",
+      "does not contain": "doesNotContain",
+      "ends with": "endsWith",
+      "is not empty": "isNotEmpty",
+      "starts with": "startsWith"
+    },
+    "Langfuse.EvaluationRuleFilter.StringEvaluationRuleFilter.TypeValue": {
+      "string": "string"
+    },
+    "Langfuse.EvaluationRuleFilter.StringObjectEvaluationRuleFilter.Operator": {
+      "=": "empty",
+      "contains": "contains",
+      "does not contain": "doesNotContain",
+      "ends with": "endsWith",
+      "is not set": "isNotSet",
+      "is set": "isSet",
+      "starts with": "startsWith"
+    },
+    "Langfuse.EvaluationRuleFilter.StringObjectEvaluationRuleFilter.TypeValue": {
+      "stringObject": "stringObject"
+    },
+    "Langfuse.EvaluationRuleFilter.StringOptionsEvaluationRuleFilter.Operator": {
+      "any of": "anyOf",
+      "none of": "noneOf"
+    },
+    "Langfuse.EvaluationRuleFilter.StringOptionsEvaluationRuleFilter.TypeValue": {
+      "stringOptions": "stringOptions"
+    },
+    "Langfuse.EvaluationRuleReadFilter": {
+      "EvaluationRuleReadFilterBase": "evaluationRuleReadFilterBase",
+      "EvaluationRuleReadFilterWithKey": "evaluationRuleReadFilterWithKey"
+    },
+    "Langfuse.Evaluator": {
+      "object(type=code)": "codeEvaluator",
+      "object(type=decision_model)": "decisionModelEvaluator",
+      "object(type=llm_as_judge)": "llmAsJudgeEvaluator"
+    },
+    "Langfuse.Evaluator.CodeEvaluator.SourceCodeLanguage": {
+      "PYTHON": "python",
+      "TYPESCRIPT": "typescript"
+    },
+    "Langfuse.Evaluator.CodeEvaluator.Status": {
+      "active": "active",
+      "paused": "paused"
+    },
+    "Langfuse.Evaluator.CodeEvaluator.TypeValue": {
+      "code": "code"
+    },
+    "Langfuse.Evaluator.DecisionModelEvaluator.Status": {
+      "active": "active",
+      "paused": "paused"
+    },
+    "Langfuse.Evaluator.DecisionModelEvaluator.TypeValue": {
+      "decision_model": "decisionModel"
+    },
+    "Langfuse.Evaluator.LlmAsJudgeEvaluator.Status": {
+      "active": "active",
+      "paused": "paused"
+    },
+    "Langfuse.Evaluator.LlmAsJudgeEvaluator.TypeValue": {
+      "llm_as_judge": "llmAsJudge"
+    },
+    "Langfuse.EvaluatorChatMessage.Role": {
+      "assistant": "assistant",
+      "system": "system",
+      "user": "user"
+    },
+    "Langfuse.EvaluatorChatPromptInput": {
+      "EvaluatorChatPrompt": "list",
+      "string": "text"
+    },
+    "Langfuse.EvaluatorOutputDefinition": {
+      "object(dataType=BOOLEAN)": "publicEvaluatorBooleanScore",
+      "object(dataType=CATEGORICAL)": "publicEvaluatorCategoricalScore",
+      "object(dataType=NUMERIC)": "publicEvaluatorNumericScore"
+    },
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorBooleanScore.DataType": {
+      "BOOLEAN": "boolean"
+    },
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorCategoricalScore.DataType": {
+      "CATEGORICAL": "categorical"
+    },
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorNumericScore.DataType": {
+      "NUMERIC": "numeric"
+    },
+    "Langfuse.EvaluatorVersion": {
+      "object(type=code)": "codeEvaluatorVersion",
+      "object(type=decision_model)": "decisionModelEvaluatorVersion",
+      "object(type=llm_as_judge)": "llmAsJudgeEvaluatorVersion"
+    },
+    "Langfuse.EvaluatorVersion.CodeEvaluatorVersion.SourceCodeLanguage": {
+      "PYTHON": "python",
+      "TYPESCRIPT": "typescript"
+    },
+    "Langfuse.EvaluatorVersion.CodeEvaluatorVersion.TypeValue": {
+      "code": "code"
+    },
+    "Langfuse.EvaluatorVersion.DecisionModelEvaluatorVersion.TypeValue": {
+      "decision_model": "decisionModel"
+    },
+    "Langfuse.EvaluatorVersion.LlmAsJudgeEvaluatorVersion.TypeValue": {
+      "llm_as_judge": "llmAsJudge"
+    },
+    "Langfuse.ExperimentItem.Level": {
+      "DEBUG": "debug",
+      "DEFAULT": "default",
+      "ERROR": "error",
+      "WARNING": "warning"
+    },
+    "Langfuse.LegacyPromptVariableMapping.LangfuseObject": {
+      "agent": "agent",
+      "chain": "chain",
+      "dataset_item": "datasetItem",
+      "embedding": "embedding",
+      "evaluator": "evaluator",
+      "event": "event",
+      "generation": "generation",
+      "guardrail": "guardrail",
+      "retriever": "retriever",
+      "span": "span",
+      "tool": "tool",
+      "trace": "trace"
+    },
+    "Langfuse.LegacyPromptVariableMapping.MappingType": {
+      "legacy": "legacy"
+    },
+    "Langfuse.MembershipResponse.Role": {
+      "ADMIN": "admin",
+      "MEMBER": "member",
+      "OWNER": "owner",
+      "VIEWER": "viewer"
+    },
+    "Langfuse.Model.Scope": {
+      "LANGFUSE": "langfuse",
+      "ORGANIZATION": "organization",
+      "PROJECT": "project"
+    },
+    "Langfuse.Model.Unit": {
+      "CHARACTERS": "characters",
+      "IMAGES": "images",
+      "MILLISECONDS": "milliseconds",
+      "REQUESTS": "requests",
+      "SECONDS": "seconds",
+      "TOKENS": "tokens"
+    },
+    "Langfuse.ObservationV2.Level": {
+      "DEBUG": "debug",
+      "DEFAULT": "default",
+      "ERROR": "error",
+      "WARNING": "warning"
+    },
+    "Langfuse.OrganizationModel.Scope": {
+      "LANGFUSE": "langfuse",
+      "ORGANIZATION": "organization",
+      "PROJECT": "project"
+    },
+    "Langfuse.PricingTierAttributeCondition.Operator": {
+      "in": "in"
+    },
+    "Langfuse.PricingTierAttributeCondition.Source": {
+      "metadata": "metadata",
+      "model_parameters": "modelParameters"
+    },
+    "Langfuse.PricingTierCondition": {
+      "PricingTierAttributeCondition": "pricingTierAttributeCondition",
+      "PricingTierUsageCondition": "pricingTierUsageCondition"
+    },
+    "Langfuse.PricingTierConditionInput": {
+      "PricingTierAttributeCondition": "pricingTierAttributeCondition",
+      "PricingTierUsageConditionInput": "pricingTierUsageConditionInput"
+    },
+    "Langfuse.PricingTierUsageCondition.Operator": {
+      "eq": "eq",
+      "gt": "gt",
+      "gte": "gte",
+      "lt": "lt",
+      "lte": "lte",
+      "neq": "neq"
+    },
+    "Langfuse.PricingTierUsageConditionInput.Operator": {
+      "eq": "eq",
+      "gt": "gt",
+      "gte": "gte",
+      "lt": "lt",
+      "lte": "lte",
+      "neq": "neq"
+    },
+    "Langfuse.Prompt": {
+      "object(type=chat)": "chatPrompt",
+      "object(type=text)": "textPrompt"
+    },
+    "Langfuse.Prompt.ChatPrompt.TypeValue": {
+      "chat": "chat"
+    },
+    "Langfuse.Prompt.TextPrompt.TypeValue": {
+      "text": "text"
+    },
+    "Langfuse.PromptMeta.TypeValue": {
+      "chat": "chat",
+      "text": "text"
+    },
+    "Langfuse.PromptMetaV3.TypeValue": {
+      "chat": "chat",
+      "text": "text"
+    },
+    "Langfuse.PromptVariableMapping": {
+      "LegacyPromptVariableMapping": "legacyPromptVariableMapping",
+      "PromptVariableMappingRead": "promptVariableMappingRead"
+    },
+    "Langfuse.PromptVariableMappingInput.Source": {
+      "expected_output": "expectedOutput",
+      "experiment_item_metadata": "experimentItemMetadata",
+      "input": "input",
+      "metadata": "metadata",
+      "output": "output",
+      "threads": "threads",
+      "tool_calls": "toolCalls"
+    },
+    "Langfuse.PublicEvaluatorOutputDefinition": {
+      "object(dataType=BOOLEAN)": "publicEvaluatorBooleanScore",
+      "object(dataType=CATEGORICAL)": "publicEvaluatorCategoricalScore",
+      "object(dataType=NUMERIC)": "publicEvaluatorNumericScore"
+    },
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorBooleanScore.DataType": {
+      "BOOLEAN": "boolean"
+    },
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorCategoricalScore.DataType": {
+      "CATEGORICAL": "categorical"
+    },
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorNumericScore.DataType": {
+      "NUMERIC": "numeric"
+    },
+    "Langfuse.ScoreConfig.DataType": {
+      "BOOLEAN": "boolean",
+      "CATEGORICAL": "categorical",
+      "NUMERIC": "numeric",
+      "TEXT": "text"
+    },
+    "Langfuse.ScoreSubjectV3": {
+      "object(kind=experiment)": "scoreSubjectExperimentV3",
+      "object(kind=observation)": "scoreSubjectObservationV3",
+      "object(kind=session)": "scoreSubjectSessionV3",
+      "object(kind=trace)": "scoreSubjectTraceV3"
+    },
+    "Langfuse.ScoreSubjectV3.ScoreSubjectExperimentV3.Kind": {
+      "experiment": "experiment"
+    },
+    "Langfuse.ScoreSubjectV3.ScoreSubjectObservationV3.Kind": {
+      "observation": "observation"
+    },
+    "Langfuse.ScoreSubjectV3.ScoreSubjectSessionV3.Kind": {
+      "session": "session"
+    },
+    "Langfuse.ScoreSubjectV3.ScoreSubjectTraceV3.Kind": {
+      "trace": "trace"
+    },
+    "Langfuse.ScoreV3": {
+      "object(dataType=BOOLEAN)": "booleanScoreV3",
+      "object(dataType=CATEGORICAL)": "categoricalScoreV3",
+      "object(dataType=CORRECTION)": "correctionScoreV3",
+      "object(dataType=NUMERIC)": "numericScoreV3",
+      "object(dataType=TEXT)": "textScoreV3"
+    },
+    "Langfuse.ScoreV3.BooleanScoreV3.DataType": {
+      "BOOLEAN": "boolean"
+    },
+    "Langfuse.ScoreV3.BooleanScoreV3.Source": {
+      "ANNOTATION": "annotation",
+      "API": "api",
+      "EVAL": "eval"
+    },
+    "Langfuse.ScoreV3.CategoricalScoreV3.DataType": {
+      "CATEGORICAL": "categorical"
+    },
+    "Langfuse.ScoreV3.CategoricalScoreV3.Source": {
+      "ANNOTATION": "annotation",
+      "API": "api",
+      "EVAL": "eval"
+    },
+    "Langfuse.ScoreV3.CorrectionScoreV3.DataType": {
+      "CORRECTION": "correction"
+    },
+    "Langfuse.ScoreV3.CorrectionScoreV3.Source": {
+      "ANNOTATION": "annotation",
+      "API": "api",
+      "EVAL": "eval"
+    },
+    "Langfuse.ScoreV3.NumericScoreV3.DataType": {
+      "NUMERIC": "numeric"
+    },
+    "Langfuse.ScoreV3.NumericScoreV3.Source": {
+      "ANNOTATION": "annotation",
+      "API": "api",
+      "EVAL": "eval"
+    },
+    "Langfuse.ScoreV3.TextScoreV3.DataType": {
+      "TEXT": "text"
+    },
+    "Langfuse.ScoreV3.TextScoreV3.Source": {
+      "ANNOTATION": "annotation",
+      "API": "api",
+      "EVAL": "eval"
+    },
+    "Langfuse.SkillVersionFileCreateInput": {
+      "SkillVersionFileInput": "skillVersionFileInput",
+      "SkillVersionFileReference": "skillVersionFileReference"
+    },
+    "Langfuse.UnstableCreateDashboardPlacementRequest": {
+      "object(type=preset)": "unstableCreatePresetPlacement",
+      "object(type=widget)": "unstableCreateWidgetPlacement"
+    },
+    "Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement.TypeValue": {
+      "preset": "preset"
+    },
+    "Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement.TypeValue": {
+      "widget": "widget"
+    },
+    "Langfuse.UnstableCreateTopicMapRequest": {
+      "object(kind=live)": "unstableCreateLiveTopicMapRequest",
+      "object(kind=snapshot)": "unstableCreateSnapshotTopicMapRequest"
+    },
+    "Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest.Kind": {
+      "live": "live"
+    },
+    "Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest.Kind": {
+      "snapshot": "snapshot"
+    },
+    "Langfuse.UnstableDashboardMultiQueryDisplay.ChartType": {
+      "AREA_TIME_SERIES": "areaTimeSeries",
+      "BAR_TIME_SERIES": "barTimeSeries",
+      "HISTOGRAM": "histogram",
+      "HORIZONTAL_BAR": "horizontalBar",
+      "LINE_TIME_SERIES": "lineTimeSeries",
+      "NUMBER": "number",
+      "PIE": "pie",
+      "PIVOT_TABLE": "pivotTable",
+      "VERTICAL_BAR": "verticalBar"
+    },
+    "Langfuse.UnstableDashboardMultiQueryDisplay.TimeBuckets": {
+      "auto": "auto",
+      "dashboard": "dashboard"
+    },
+    "Langfuse.UnstableDashboardMultiQueryFormula.Format": {
+      "number": "number",
+      "percent": "percent"
+    },
+    "Langfuse.UnstableDashboardMultiQueryOrder.Direction": {
+      "asc": "asc",
+      "desc": "desc"
+    },
+    "Langfuse.UnstableDashboardMultiQueryTabMetric.Aggregation": {
+      "avg": "avg",
+      "count": "count",
+      "histogram": "histogram",
+      "max": "max",
+      "min": "min",
+      "p50": "p50",
+      "p75": "p75",
+      "p90": "p90",
+      "p95": "p95",
+      "p99": "p99",
+      "sum": "sum",
+      "uniq": "uniq"
+    },
+    "Langfuse.UnstableDashboardMultiQueryTabSource.View": {
+      "billable-units": "billableUnits",
+      "observations": "observations",
+      "scores": "scores",
+      "scores-boolean": "scoresBoolean",
+      "scores-categorical": "scoresCategorical",
+      "scores-numeric": "scoresNumeric",
+      "traces": "traces"
+    },
+    "Langfuse.UnstableDashboardPlacement": {
+      "object(type=preset)": "unstablePresetPlacement",
+      "object(type=widget)": "unstableWidgetPlacement"
+    },
+    "Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement.TypeValue": {
+      "preset": "preset"
+    },
+    "Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement.TypeValue": {
+      "widget": "widget"
+    },
+    "Langfuse.UnstableDashboardWidget.ChartType": {
+      "AREA_TIME_SERIES": "areaTimeSeries",
+      "BAR_TIME_SERIES": "barTimeSeries",
+      "HISTOGRAM": "histogram",
+      "HORIZONTAL_BAR": "horizontalBar",
+      "LINE_TIME_SERIES": "lineTimeSeries",
+      "NUMBER": "number",
+      "PIE": "pie",
+      "PIVOT_TABLE": "pivotTable",
+      "VERTICAL_BAR": "verticalBar"
+    },
+    "Langfuse.UnstableDashboardWidget.View": {
+      "billable-units": "billableUnits",
+      "observations": "observations",
+      "scores-boolean": "scoresBoolean",
+      "scores-categorical": "scoresCategorical",
+      "scores-numeric": "scoresNumeric",
+      "traces": "traces"
+    },
+    "Langfuse.UnstableDashboardWidgetChartConfig.TypeValue": {
+      "AREA_TIME_SERIES": "areaTimeSeries",
+      "BAR_TIME_SERIES": "barTimeSeries",
+      "HISTOGRAM": "histogram",
+      "HORIZONTAL_BAR": "horizontalBar",
+      "LINE_TIME_SERIES": "lineTimeSeries",
+      "NUMBER": "number",
+      "PIE": "pie",
+      "PIVOT_TABLE": "pivotTable",
+      "VERTICAL_BAR": "verticalBar"
+    },
+    "Langfuse.UnstableDashboardWidgetChartConfig.YScale": {
+      "linear": "linear",
+      "log": "log"
+    },
+    "Langfuse.UnstableDashboardWidgetChartConfigInput.TypeValue": {
+      "AREA_TIME_SERIES": "areaTimeSeries",
+      "BAR_TIME_SERIES": "barTimeSeries",
+      "HISTOGRAM": "histogram",
+      "HORIZONTAL_BAR": "horizontalBar",
+      "LINE_TIME_SERIES": "lineTimeSeries",
+      "NUMBER": "number",
+      "PIE": "pie",
+      "PIVOT_TABLE": "pivotTable",
+      "VERTICAL_BAR": "verticalBar"
+    },
+    "Langfuse.UnstableDashboardWidgetChartConfigInput.YScale": {
+      "linear": "linear",
+      "log": "log"
+    },
+    "Langfuse.UnstableDashboardWidgetChartThreshold.Operator": {
+      "EQ": "eq",
+      "GT": "gt",
+      "GTE": "gte",
+      "LT": "lt",
+      "LTE": "lte",
+      "NEQ": "neq"
+    },
+    "Langfuse.UnstableDashboardWidgetDefaultSort.Order": {
+      "ASC": "asc",
+      "DESC": "desc"
+    },
+    "Langfuse.UnstableDashboardWidgetMetric.Agg": {
+      "avg": "avg",
+      "count": "count",
+      "histogram": "histogram",
+      "max": "max",
+      "min": "min",
+      "p50": "p50",
+      "p75": "p75",
+      "p90": "p90",
+      "p95": "p95",
+      "p99": "p99",
+      "sum": "sum",
+      "uniq": "uniq"
+    },
+    "Langfuse.UnstableDashboardWidgetRead": {
+      "unstableDashboardWidget": "unstableDashboardWidget",
+      "unstableInvalidDashboardWidget": "unstableInvalidDashboardWidget"
+    },
+    "Langfuse.UnstableInvalidDashboardWidget.Invalid": {
+      "true": "true"
+    },
+    "Langfuse.UnstableMarkdownWidget.Kind": {
+      "markdown": "markdown"
+    },
+    "Langfuse.UnstableMultiQueryWidget.Kind": {
+      "multiQuery": "multiQuery"
+    },
+    "Langfuse.UnstableTopic.MapKind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.UnstableTopicAssignment.MapKind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.UnstableTopicAssignment.Status": {
+      "assigned": "assigned",
+      "outlier": "outlier"
+    },
+    "Langfuse.UnstableTopicFacetClustering.Mode": {
+      "global": "global",
+      "per_label": "perLabel"
+    },
+    "Langfuse.UnstableTopicFacetClusteringInput.Mode": {
+      "global": "global",
+      "per_label": "perLabel"
+    },
+    "Langfuse.UnstableTopicFacetCounts.MapKind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.UnstableTopicFacetDisplay.LabelColors": {
+      "amber": "amber",
+      "blue": "blue",
+      "green": "green",
+      "pink": "pink",
+      "teal": "teal",
+      "violet": "violet"
+    },
+    "Langfuse.UnstableTopicFacetDisplayInput.LabelColors": {
+      "amber": "amber",
+      "blue": "blue",
+      "green": "green",
+      "pink": "pink",
+      "teal": "teal",
+      "violet": "violet"
+    },
+    "Langfuse.UnstableTopicFacetLabels.ShouldAllowMultipleMatches": {
+      "false": "false"
+    },
+    "Langfuse.UnstableTopicMap.Kind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.UnstableTopicMapDetail.Kind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.UnstableTopicSnapshotSummarize.Selection": {
+      "latest": "latest",
+      "random": "random"
+    },
+    "Langfuse.UnstableTopicSummary.State": {
+      "complete": "complete",
+      "empty_input": "emptyInput",
+      "input_too_large": "inputTooLarge",
+      "insufficient_input": "insufficientInput",
+      "not_applicable": "notApplicable"
+    },
+    "Langfuse.UnstableTopicWithStatus.MapKind": {
+      "live": "live",
+      "snapshot": "snapshot"
+    },
+    "Langfuse.UnstableWidgetDefinition": {
+      "unstableMarkdownWidget": "unstableMarkdownWidget",
+      "unstableMultiQueryWidget": "unstableMultiQueryWidget"
+    },
+    "Langfuse.UpdateCodeEvaluatorRequest.SourceCodeLanguage": {
+      "PYTHON": "python",
+      "TYPESCRIPT": "typescript"
+    },
+    "Langfuse.UpdateCodeEvaluatorRequest.TypeValue": {
+      "code": "code"
+    },
+    "Langfuse.UpdateDecisionModelEvaluatorRequest.TypeValue": {
+      "decision_model": "decisionModel"
+    },
+    "Langfuse.UpdateEvaluatorRequest": {
+      "UpdateCodeEvaluatorRequest": "updateCodeEvaluatorRequest",
+      "UpdateDecisionModelEvaluatorRequest": "updateDecisionModelEvaluatorRequest",
+      "UpdateEvaluatorMetadataRequest": "updateEvaluatorMetadataRequest",
+      "UpdateLlmAsJudgeEvaluatorRequest": "updateLlmAsJudgeEvaluatorRequest"
+    },
+    "Langfuse.UpdateLlmAsJudgeEvaluatorRequest.TypeValue": {
+      "llm_as_judge": "llmAsJudge"
+    }
+  },
+  "nested": [
+    "Langfuse.API.AnnotationQueues.Assignments.Request.Create",
+    "Langfuse.API.AnnotationQueues.Assignments.Request.Delete",
+    "Langfuse.API.AnnotationQueues.Items.Request.Create",
+    "Langfuse.API.AnnotationQueues.Items.Request.Create.ObjectType",
+    "Langfuse.API.AnnotationQueues.Items.Request.Create.Status",
+    "Langfuse.API.AnnotationQueues.Items.Request.ListQuery",
+    "Langfuse.API.AnnotationQueues.Items.Request.ListQuery.Status",
+    "Langfuse.API.AnnotationQueues.Items.Request.Update",
+    "Langfuse.API.AnnotationQueues.Items.Request.Update.Status",
+    "Langfuse.API.AnnotationQueues.Request.Create",
+    "Langfuse.API.AnnotationQueues.Request.ListQuery",
+    "Langfuse.API.Comments.Request.Create",
+    "Langfuse.API.Comments.Request.ListQuery",
+    "Langfuse.API.DatasetItems.Request.Create",
+    "Langfuse.API.DatasetItems.Request.Create.Status",
+    "Langfuse.API.DatasetItems.Request.ListQuery",
+    "Langfuse.API.ExperimentItems.Request.ListQuery",
+    "Langfuse.API.Experiments.Request.ListQuery",
+    "Langfuse.API.Feedback.Request.Create",
+    "Langfuse.API.Feedback.Request.Create.TargetType",
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert",
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.AuthType",
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.ExportFieldGroups",
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.ExportFrequency",
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.ExportMode",
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.ExportSource",
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.FileType",
+    "Langfuse.API.Integrations.BlobStorage.Request.Upsert.TypeValue",
+    "Langfuse.API.LlmConnections.Request.ListQuery",
+    "Langfuse.API.LlmConnections.Request.Upsert",
+    "Langfuse.API.LlmConnections.Request.Upsert.Adapter",
+    "Langfuse.API.Media.Request.Create",
+    "Langfuse.API.Media.Request.Create.ContentType",
+    "Langfuse.API.Media.Request.Update",
+    "Langfuse.API.Models.Request.Create",
+    "Langfuse.API.Models.Request.Create.TokenizerId",
+    "Langfuse.API.Models.Request.Create.Unit",
+    "Langfuse.API.Models.Request.ListQuery",
+    "Langfuse.API.Models.Request.ListQuery.Scope",
+    "Langfuse.API.Models.Request.Upsert",
+    "Langfuse.API.Models.Request.Upsert.TokenizerId",
+    "Langfuse.API.Models.Request.Upsert.Unit",
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert",
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.AuthType",
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.ExportFieldGroups",
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.ExportFrequency",
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.ExportMode",
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.FileType",
+    "Langfuse.API.Organizations.AuditLogExport.Request.Upsert.TypeValue",
+    "Langfuse.API.Organizations.LlmConnections.Request.ListQuery",
+    "Langfuse.API.Organizations.LlmConnections.Request.Upsert",
+    "Langfuse.API.Organizations.LlmConnections.Request.Upsert.Adapter",
+    "Langfuse.API.Organizations.Memberships.Request.Delete",
+    "Langfuse.API.Organizations.Memberships.Request.ListQuery",
+    "Langfuse.API.Organizations.Memberships.Request.Upsert",
+    "Langfuse.API.Organizations.Memberships.Request.Upsert.Role",
+    "Langfuse.API.Organizations.Models.Request.ListQuery",
+    "Langfuse.API.Organizations.Models.Request.ListQuery.Scope",
+    "Langfuse.API.Organizations.Models.Request.Upsert",
+    "Langfuse.API.Otel.V1.Traces.Request.Create",
+    "Langfuse.API.Otel.V1.Traces.Request.CreateHeaders",
+    "Langfuse.API.Otel.V1.Traces.Request.CreateHeaders.Values",
+    "Langfuse.API.Projects.ApiKeys.Request.Create",
+    "Langfuse.API.Projects.Memberships.Request.Delete",
+    "Langfuse.API.Projects.Memberships.Request.Upsert",
+    "Langfuse.API.Projects.Memberships.Request.Upsert.Role",
+    "Langfuse.API.Projects.Request.Create",
+    "Langfuse.API.Projects.Request.Update",
+    "Langfuse.API.Scim.Groups.Request.Create",
+    "Langfuse.API.Scim.Groups.Request.GetQuery",
+    "Langfuse.API.Scim.Groups.Request.ListQuery",
+    "Langfuse.API.Scim.Groups.Request.Replace",
+    "Langfuse.API.Scim.Groups.Request.ReplaceQuery",
+    "Langfuse.API.Scim.Groups.Request.Update",
+    "Langfuse.API.Scim.Groups.Request.UpdateQuery",
+    "Langfuse.API.Scim.Users.Request.Create",
+    "Langfuse.API.Scim.Users.Request.ListQuery",
+    "Langfuse.API.Scim.Users.Request.Replace",
+    "Langfuse.API.Scim.Users.Request.Update",
+    "Langfuse.API.ScoreConfigs.Request.Create",
+    "Langfuse.API.ScoreConfigs.Request.Create.DataType",
+    "Langfuse.API.ScoreConfigs.Request.ListQuery",
+    "Langfuse.API.ScoreConfigs.Request.Update",
+    "Langfuse.API.Skills.Files.Content.Request.GetQuery",
+    "Langfuse.API.Skills.Request.Create",
+    "Langfuse.API.Skills.Request.GetQuery",
+    "Langfuse.API.Skills.Request.ListQuery",
+    "Langfuse.API.Skills.Request.Update",
+    "Langfuse.API.Skills.Versions.Request.Update",
+    "Langfuse.API.Traces.Request.DeleteRequest",
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Create",
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Create.ChartType",
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Create.View",
+    "Langfuse.API.Unstable.DashboardWidgets.Request.ListQuery",
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Update",
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Update.ChartType",
+    "Langfuse.API.Unstable.DashboardWidgets.Request.Update.View",
+    "Langfuse.API.Unstable.Dashboards.Placements.Request.Update",
+    "Langfuse.API.Unstable.Dashboards.Request.Create",
+    "Langfuse.API.Unstable.Dashboards.Request.ListQuery",
+    "Langfuse.API.Unstable.Dashboards.Request.Update",
+    "Langfuse.API.Unstable.Organizations.BillableUnits.Request.GetQuery",
+    "Langfuse.API.Unstable.Organizations.BillableUnits.Request.GetQuery.Granularity",
+    "Langfuse.API.Unstable.TopicAssignments.Request.ListQuery",
+    "Langfuse.API.Unstable.TopicAssignments.Request.ListQuery.MapKind",
+    "Langfuse.API.Unstable.TopicAssignments.Request.ListQuery.OrderBy",
+    "Langfuse.API.Unstable.TopicFacets.Request.Create",
+    "Langfuse.API.Unstable.TopicFacets.Request.ListQuery",
+    "Langfuse.API.Unstable.TopicFacets.Request.Update",
+    "Langfuse.API.Unstable.TopicMapPreviews.Request.Create",
+    "Langfuse.API.Unstable.TopicMaps.Request.Delete",
+    "Langfuse.API.Unstable.TopicMaps.Request.GetQuery",
+    "Langfuse.API.Unstable.TopicMaps.Request.ListQuery",
+    "Langfuse.API.Unstable.TopicMaps.Request.ListQuery.Kind",
+    "Langfuse.API.Unstable.TopicMaps.Request.Refresh",
+    "Langfuse.API.Unstable.TopicMaps.Request.Update",
+    "Langfuse.API.Unstable.TopicSummaries.Request.ListQuery",
+    "Langfuse.API.Unstable.TopicSummaries.Request.ListQuery.MapKind",
+    "Langfuse.API.Unstable.TopicSummaries.Request.ListQuery.OrderBy",
+    "Langfuse.API.Unstable.Topics.Request.GetQuery",
+    "Langfuse.API.Unstable.Topics.Request.GetQuery.MapKind",
+    "Langfuse.API.Unstable.Topics.Request.ListQuery",
+    "Langfuse.API.Unstable.Topics.Request.ListQuery.MapKind",
+    "Langfuse.API.Unstable.Topics.Request.ListQuery.OrderBy",
+    "Langfuse.API.V2.Datasets.Request.Create",
+    "Langfuse.API.V2.Datasets.Request.ListQuery",
+    "Langfuse.API.V2.EvaluationRules.Request.Create",
+    "Langfuse.API.V2.EvaluationRules.Request.Create.Target",
+    "Langfuse.API.V2.EvaluationRules.Request.ListQuery",
+    "Langfuse.API.V2.EvaluationRules.Request.Update",
+    "Langfuse.API.V2.Evaluators.Request.ListQuery",
+    "Langfuse.API.V2.Evaluators.Versions.Request.ListQuery",
+    "Langfuse.API.V2.Metrics.Request.GetQuery",
+    "Langfuse.API.V2.Observations.Request.ListQuery",
+    "Langfuse.API.V2.Observations.Request.ListQuery.Level",
+    "Langfuse.API.V2.Prompts.Request.DeleteQuery",
+    "Langfuse.API.V2.Prompts.Request.GetQuery",
+    "Langfuse.API.V2.Prompts.Request.ListQuery",
+    "Langfuse.API.V2.Prompts.Versions.Request.Update",
+    "Langfuse.API.V3.Prompts.Request.ListQuery",
+    "Langfuse.API.V3.Scores.Request.ListQuery",
+    "Langfuse.AnnotationQueueItem.ObjectType",
+    "Langfuse.AnnotationQueueItem.Status",
+    "Langfuse.AuditLogExportResponse.AuthType",
+    "Langfuse.AuditLogExportResponse.ExportFieldGroups",
+    "Langfuse.AuditLogExportResponse.ExportFrequency",
+    "Langfuse.AuditLogExportResponse.ExportMode",
+    "Langfuse.AuditLogExportResponse.FileType",
+    "Langfuse.AuditLogExportResponse.SyncStatus",
+    "Langfuse.AuditLogExportResponse.TypeValue",
+    "Langfuse.BlobStorageIntegrationResponse.AuthType",
+    "Langfuse.BlobStorageIntegrationResponse.ExportFieldGroups",
+    "Langfuse.BlobStorageIntegrationResponse.ExportFrequency",
+    "Langfuse.BlobStorageIntegrationResponse.ExportMode",
+    "Langfuse.BlobStorageIntegrationResponse.ExportSource",
+    "Langfuse.BlobStorageIntegrationResponse.FileType",
+    "Langfuse.BlobStorageIntegrationResponse.TypeValue",
+    "Langfuse.BlobStorageIntegrationStatusResponse.SyncStatus",
+    "Langfuse.Comment.ObjectType",
+    "Langfuse.CreateChatPromptRequest.TypeValue",
+    "Langfuse.CreateEvaluatorRequest.CreateCodeEvaluatorRequest",
+    "Langfuse.CreateEvaluatorRequest.CreateCodeEvaluatorRequest.SourceCodeLanguage",
+    "Langfuse.CreateEvaluatorRequest.CreateCodeEvaluatorRequest.TypeValue",
+    "Langfuse.CreateEvaluatorRequest.CreateDecisionModelEvaluatorRequest",
+    "Langfuse.CreateEvaluatorRequest.CreateDecisionModelEvaluatorRequest.TypeValue",
+    "Langfuse.CreateEvaluatorRequest.CreateLlmAsJudgeEvaluatorRequest",
+    "Langfuse.CreateEvaluatorRequest.CreateLlmAsJudgeEvaluatorRequest.TypeValue",
+    "Langfuse.CreateScoreBatchResponse.Message",
+    "Langfuse.CreateScoreRequest.DataType",
+    "Langfuse.CreateScoreRequest.Source",
+    "Langfuse.DatasetItem.Status",
+    "Langfuse.DatasetItemMediaReference.Field",
+    "Langfuse.DecisionModelQuestion.DecisionModelBooleanQuestion",
+    "Langfuse.DecisionModelQuestion.DecisionModelBooleanQuestion.TypeValue",
+    "Langfuse.DecisionModelQuestion.DecisionModelChoiceQuestion",
+    "Langfuse.DecisionModelQuestion.DecisionModelChoiceQuestion.TypeValue",
+    "Langfuse.DecisionModelQuestion.DecisionModelScoreQuestion",
+    "Langfuse.DecisionModelQuestion.DecisionModelScoreQuestion.TypeValue",
+    "Langfuse.EvaluationRuleFilter.ArrayOptionsEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.ArrayOptionsEvaluationRuleFilter.Operator",
+    "Langfuse.EvaluationRuleFilter.ArrayOptionsEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.BooleanEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.BooleanEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.CategoryOptionsEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.CategoryOptionsEvaluationRuleFilter.Operator",
+    "Langfuse.EvaluationRuleFilter.CategoryOptionsEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.DateTimeEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.DateTimeEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.NullEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.NullEvaluationRuleFilter.Operator",
+    "Langfuse.EvaluationRuleFilter.NullEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.NumberEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.NumberEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.NumberObjectEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.NumberObjectEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.StringEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.StringEvaluationRuleFilter.Operator",
+    "Langfuse.EvaluationRuleFilter.StringEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.StringObjectEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.StringObjectEvaluationRuleFilter.Operator",
+    "Langfuse.EvaluationRuleFilter.StringObjectEvaluationRuleFilter.TypeValue",
+    "Langfuse.EvaluationRuleFilter.StringOptionsEvaluationRuleFilter",
+    "Langfuse.EvaluationRuleFilter.StringOptionsEvaluationRuleFilter.Operator",
+    "Langfuse.EvaluationRuleFilter.StringOptionsEvaluationRuleFilter.TypeValue",
+    "Langfuse.Evaluator.CodeEvaluator",
+    "Langfuse.Evaluator.CodeEvaluator.SourceCodeLanguage",
+    "Langfuse.Evaluator.CodeEvaluator.Status",
+    "Langfuse.Evaluator.CodeEvaluator.TypeValue",
+    "Langfuse.Evaluator.DecisionModelEvaluator",
+    "Langfuse.Evaluator.DecisionModelEvaluator.Status",
+    "Langfuse.Evaluator.DecisionModelEvaluator.TypeValue",
+    "Langfuse.Evaluator.LlmAsJudgeEvaluator",
+    "Langfuse.Evaluator.LlmAsJudgeEvaluator.Status",
+    "Langfuse.Evaluator.LlmAsJudgeEvaluator.TypeValue",
+    "Langfuse.EvaluatorChatMessage.Role",
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorBooleanScore",
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorBooleanScore.DataType",
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorCategoricalScore",
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorCategoricalScore.DataType",
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorNumericScore",
+    "Langfuse.EvaluatorOutputDefinition.PublicEvaluatorNumericScore.DataType",
+    "Langfuse.EvaluatorVersion.CodeEvaluatorVersion",
+    "Langfuse.EvaluatorVersion.CodeEvaluatorVersion.SourceCodeLanguage",
+    "Langfuse.EvaluatorVersion.CodeEvaluatorVersion.TypeValue",
+    "Langfuse.EvaluatorVersion.DecisionModelEvaluatorVersion",
+    "Langfuse.EvaluatorVersion.DecisionModelEvaluatorVersion.TypeValue",
+    "Langfuse.EvaluatorVersion.LlmAsJudgeEvaluatorVersion",
+    "Langfuse.EvaluatorVersion.LlmAsJudgeEvaluatorVersion.TypeValue",
+    "Langfuse.ExperimentItem.Level",
+    "Langfuse.LegacyPromptVariableMapping.LangfuseObject",
+    "Langfuse.LegacyPromptVariableMapping.MappingType",
+    "Langfuse.MembershipResponse.Role",
+    "Langfuse.Model.Scope",
+    "Langfuse.Model.Unit",
+    "Langfuse.ObservationV2.Level",
+    "Langfuse.OrganizationModel.Scope",
+    "Langfuse.PricingTierAttributeCondition.Operator",
+    "Langfuse.PricingTierAttributeCondition.Source",
+    "Langfuse.PricingTierUsageCondition.Operator",
+    "Langfuse.PricingTierUsageConditionInput.Operator",
+    "Langfuse.Prompt.ChatPrompt",
+    "Langfuse.Prompt.ChatPrompt.TypeValue",
+    "Langfuse.Prompt.TextPrompt",
+    "Langfuse.Prompt.TextPrompt.TypeValue",
+    "Langfuse.PromptMeta.TypeValue",
+    "Langfuse.PromptMetaV3.TypeValue",
+    "Langfuse.PromptVariableMappingInput.Source",
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorBooleanScore",
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorBooleanScore.DataType",
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorCategoricalScore",
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorCategoricalScore.DataType",
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorNumericScore",
+    "Langfuse.PublicEvaluatorOutputDefinition.PublicEvaluatorNumericScore.DataType",
+    "Langfuse.ScoreConfig.DataType",
+    "Langfuse.ScoreSubjectV3.ScoreSubjectExperimentV3",
+    "Langfuse.ScoreSubjectV3.ScoreSubjectExperimentV3.Kind",
+    "Langfuse.ScoreSubjectV3.ScoreSubjectObservationV3",
+    "Langfuse.ScoreSubjectV3.ScoreSubjectObservationV3.Kind",
+    "Langfuse.ScoreSubjectV3.ScoreSubjectSessionV3",
+    "Langfuse.ScoreSubjectV3.ScoreSubjectSessionV3.Kind",
+    "Langfuse.ScoreSubjectV3.ScoreSubjectTraceV3",
+    "Langfuse.ScoreSubjectV3.ScoreSubjectTraceV3.Kind",
+    "Langfuse.ScoreV3.BooleanScoreV3",
+    "Langfuse.ScoreV3.BooleanScoreV3.DataType",
+    "Langfuse.ScoreV3.BooleanScoreV3.Source",
+    "Langfuse.ScoreV3.CategoricalScoreV3",
+    "Langfuse.ScoreV3.CategoricalScoreV3.DataType",
+    "Langfuse.ScoreV3.CategoricalScoreV3.Source",
+    "Langfuse.ScoreV3.CorrectionScoreV3",
+    "Langfuse.ScoreV3.CorrectionScoreV3.DataType",
+    "Langfuse.ScoreV3.CorrectionScoreV3.Source",
+    "Langfuse.ScoreV3.NumericScoreV3",
+    "Langfuse.ScoreV3.NumericScoreV3.DataType",
+    "Langfuse.ScoreV3.NumericScoreV3.Source",
+    "Langfuse.ScoreV3.TextScoreV3",
+    "Langfuse.ScoreV3.TextScoreV3.DataType",
+    "Langfuse.ScoreV3.TextScoreV3.Source",
+    "Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement",
+    "Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement.TypeValue",
+    "Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement",
+    "Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement.TypeValue",
+    "Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest",
+    "Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest.Kind",
+    "Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest",
+    "Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest.Kind",
+    "Langfuse.UnstableDashboardMultiQueryDisplay.ChartType",
+    "Langfuse.UnstableDashboardMultiQueryDisplay.TimeBuckets",
+    "Langfuse.UnstableDashboardMultiQueryFormula.Format",
+    "Langfuse.UnstableDashboardMultiQueryOrder.Direction",
+    "Langfuse.UnstableDashboardMultiQueryTabMetric.Aggregation",
+    "Langfuse.UnstableDashboardMultiQueryTabSource.View",
+    "Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement",
+    "Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement.TypeValue",
+    "Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement",
+    "Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement.TypeValue",
+    "Langfuse.UnstableDashboardWidget.ChartType",
+    "Langfuse.UnstableDashboardWidget.View",
+    "Langfuse.UnstableDashboardWidgetChartConfig.TypeValue",
+    "Langfuse.UnstableDashboardWidgetChartConfig.YScale",
+    "Langfuse.UnstableDashboardWidgetChartConfigInput.TypeValue",
+    "Langfuse.UnstableDashboardWidgetChartConfigInput.YScale",
+    "Langfuse.UnstableDashboardWidgetChartThreshold.Operator",
+    "Langfuse.UnstableDashboardWidgetDefaultSort.Order",
+    "Langfuse.UnstableDashboardWidgetMetric.Agg",
+    "Langfuse.UnstableInvalidDashboardWidget.Invalid",
+    "Langfuse.UnstableMarkdownWidget.Kind",
+    "Langfuse.UnstableMultiQueryWidget.Kind",
+    "Langfuse.UnstableTopic.MapKind",
+    "Langfuse.UnstableTopicAssignment.MapKind",
+    "Langfuse.UnstableTopicAssignment.Status",
+    "Langfuse.UnstableTopicFacetClustering.Mode",
+    "Langfuse.UnstableTopicFacetClusteringInput.Mode",
+    "Langfuse.UnstableTopicFacetCounts.MapKind",
+    "Langfuse.UnstableTopicFacetDisplay.LabelColors",
+    "Langfuse.UnstableTopicFacetDisplayInput.LabelColors",
+    "Langfuse.UnstableTopicFacetLabels.ShouldAllowMultipleMatches",
+    "Langfuse.UnstableTopicMap.Kind",
+    "Langfuse.UnstableTopicMapDetail.Kind",
+    "Langfuse.UnstableTopicSnapshotSummarize.Selection",
+    "Langfuse.UnstableTopicSummary.State",
+    "Langfuse.UnstableTopicWithStatus.MapKind",
+    "Langfuse.UpdateCodeEvaluatorRequest.SourceCodeLanguage",
+    "Langfuse.UpdateCodeEvaluatorRequest.TypeValue",
+    "Langfuse.UpdateDecisionModelEvaluatorRequest.TypeValue",
+    "Langfuse.UpdateLlmAsJudgeEvaluatorRequest.TypeValue"
+  ],
+  "operations": {
+    "DELETE /api/public/annotation-queues/{queueId}/assignments": "annotationQueues.assignments.delete(queueId:_:)",
+    "DELETE /api/public/annotation-queues/{queueId}/items/{itemId}": "annotationQueues.items.delete(queueId:itemId:)",
+    "DELETE /api/public/dataset-items/{id}": "datasetItems.delete(id:)",
+    "DELETE /api/public/integrations/blob-storage/{id}": "integrations.blobStorage.delete(id:)",
+    "DELETE /api/public/llm-connections/{id}": "llmConnections.delete(id:)",
+    "DELETE /api/public/models/{id}": "models.delete(id:)",
+    "DELETE /api/public/organizations/audit-log-export": "organizations.auditLogExport.delete()",
+    "DELETE /api/public/organizations/llm-connections/{id}": "organizations.llmConnections.delete(id:)",
+    "DELETE /api/public/organizations/memberships": "organizations.memberships.delete(_:)",
+    "DELETE /api/public/organizations/models/{id}": "organizations.models.delete(id:)",
+    "DELETE /api/public/projects/{projectId}": "projects.delete(projectId:)",
+    "DELETE /api/public/projects/{projectId}/apiKeys/{apiKeyId}": "projects.apiKeys.delete(projectId:apiKeyId:)",
+    "DELETE /api/public/projects/{projectId}/memberships": "projects.memberships.delete(projectId:_:)",
+    "DELETE /api/public/scim/Groups/{groupId}": "scim.groups.delete(groupId:)",
+    "DELETE /api/public/scim/Users/{userId}": "scim.users.delete(userId:)",
+    "DELETE /api/public/scores/{scoreId}": "scores.delete(scoreId:)",
+    "DELETE /api/public/skills/{skillName}/versions/{skillVersion}": "skills.versions.delete(skillName:skillVersion:)",
+    "DELETE /api/public/traces": "traces.delete(_:)",
+    "DELETE /api/public/traces/{traceId}": "traces.delete(traceId:)",
+    "DELETE /api/public/unstable/dashboard-widgets/{widgetId}": "unstable.dashboardWidgets.delete(widgetId:)",
+    "DELETE /api/public/unstable/dashboards/{dashboardId}": "unstable.dashboards.delete(dashboardId:)",
+    "DELETE /api/public/unstable/dashboards/{dashboardId}/placements/{placementId}": "unstable.dashboards.placements.delete(dashboardId:placementId:)",
+    "DELETE /api/public/unstable/topic-maps/{mapId}": "unstable.topicMaps.delete(mapId:_:)",
+    "DELETE /api/public/v2/evaluation-rules/{evaluationRuleId}": "v2.evaluationRules.delete(evaluationRuleId:)",
+    "DELETE /api/public/v2/evaluators/{evaluatorId}": "v2.evaluators.delete(evaluatorId:)",
+    "DELETE /api/public/v2/prompts/{promptName}": "v2.prompts.delete(promptName:_:)",
+    "GET /api/public/annotation-queues": "annotationQueues.list(_:)",
+    "GET /api/public/annotation-queues/{queueId}": "annotationQueues.get(queueId:)",
+    "GET /api/public/annotation-queues/{queueId}/items": "annotationQueues.items.list(queueId:_:)",
+    "GET /api/public/annotation-queues/{queueId}/items/{itemId}": "annotationQueues.items.get(queueId:itemId:)",
+    "GET /api/public/comments": "comments.list(_:)",
+    "GET /api/public/comments/{commentId}": "comments.get(commentId:)",
+    "GET /api/public/dataset-items": "datasetItems.list(_:)",
+    "GET /api/public/dataset-items/{id}": "datasetItems.get(id:)",
+    "GET /api/public/experiment-items": "experimentItems.list(_:)",
+    "GET /api/public/experiments": "experiments.list(_:)",
+    "GET /api/public/health": "health.get()",
+    "GET /api/public/integrations/blob-storage": "integrations.blobStorage.list()",
+    "GET /api/public/integrations/blob-storage/{id}": "integrations.blobStorage.get(id:)",
+    "GET /api/public/llm-connections": "llmConnections.list(_:)",
+    "GET /api/public/media/{mediaId}": "media.get(mediaId:)",
+    "GET /api/public/models": "models.list(_:)",
+    "GET /api/public/models/{id}": "models.get(id:)",
+    "GET /api/public/organizations/apiKeys": "organizations.apiKeys.list()",
+    "GET /api/public/organizations/audit-log-export": "organizations.auditLogExport.get()",
+    "GET /api/public/organizations/llm-connections": "organizations.llmConnections.list(_:)",
+    "GET /api/public/organizations/memberships": "organizations.memberships.list(_:)",
+    "GET /api/public/organizations/models": "organizations.models.list(_:)",
+    "GET /api/public/organizations/models/{id}": "organizations.models.get(id:)",
+    "GET /api/public/organizations/projects": "organizations.projects.list()",
+    "GET /api/public/projects": "projects.get()",
+    "GET /api/public/projects/{projectId}/apiKeys": "projects.apiKeys.list(projectId:)",
+    "GET /api/public/projects/{projectId}/memberships": "projects.memberships.list(projectId:)",
+    "GET /api/public/scim/Groups": "scim.groups.list(_:)",
+    "GET /api/public/scim/Groups/{groupId}": "scim.groups.get(groupId:_:)",
+    "GET /api/public/scim/ResourceTypes": "scim.resourceTypes.list()",
+    "GET /api/public/scim/Schemas": "scim.schemas.list()",
+    "GET /api/public/scim/ServiceProviderConfig": "scim.serviceProviderConfig.get()",
+    "GET /api/public/scim/Users": "scim.users.list(_:)",
+    "GET /api/public/scim/Users/{userId}": "scim.users.get(userId:)",
+    "GET /api/public/score-configs": "scoreConfigs.list(_:)",
+    "GET /api/public/score-configs/{configId}": "scoreConfigs.get(configId:)",
+    "GET /api/public/skills": "skills.list(_:)",
+    "GET /api/public/skills/files/content": "skills.files.content.get(_:)",
+    "GET /api/public/skills/{skillName}": "skills.get(skillName:_:)",
+    "GET /api/public/unstable/dashboard-widgets": "unstable.dashboardWidgets.list(_:)",
+    "GET /api/public/unstable/dashboard-widgets/{widgetId}": "unstable.dashboardWidgets.get(widgetId:)",
+    "GET /api/public/unstable/dashboards": "unstable.dashboards.list(_:)",
+    "GET /api/public/unstable/dashboards/{dashboardId}": "unstable.dashboards.get(dashboardId:)",
+    "GET /api/public/unstable/organizations/billable-units": "unstable.organizations.billableUnits.get(_:)",
+    "GET /api/public/unstable/topic-assignments": "unstable.topicAssignments.list(_:)",
+    "GET /api/public/unstable/topic-facets": "unstable.topicFacets.list(_:)",
+    "GET /api/public/unstable/topic-facets/{facetId}": "unstable.topicFacets.get(facetId:)",
+    "GET /api/public/unstable/topic-maps": "unstable.topicMaps.list(_:)",
+    "GET /api/public/unstable/topic-maps/{mapId}": "unstable.topicMaps.get(mapId:_:)",
+    "GET /api/public/unstable/topic-summaries": "unstable.topicSummaries.list(_:)",
+    "GET /api/public/unstable/topics": "unstable.topics.list(_:)",
+    "GET /api/public/unstable/topics/{topicStableId}": "unstable.topics.get(topicStableId:_:)",
+    "GET /api/public/v2/datasets": "v2.datasets.list(_:)",
+    "GET /api/public/v2/datasets/{datasetName}": "v2.datasets.get(datasetName:)",
+    "GET /api/public/v2/evaluation-rules": "v2.evaluationRules.list(_:)",
+    "GET /api/public/v2/evaluation-rules/{evaluationRuleId}": "v2.evaluationRules.get(evaluationRuleId:)",
+    "GET /api/public/v2/evaluators": "v2.evaluators.list(_:)",
+    "GET /api/public/v2/evaluators/{evaluatorId}": "v2.evaluators.get(evaluatorId:)",
+    "GET /api/public/v2/evaluators/{evaluatorId}/versions": "v2.evaluators.versions.list(evaluatorId:_:)",
+    "GET /api/public/v2/metrics": "v2.metrics.get(_:)",
+    "GET /api/public/v2/observations": "v2.observations.list(_:)",
+    "GET /api/public/v2/prompts": "v2.prompts.list(_:)",
+    "GET /api/public/v2/prompts/{promptName}": "v2.prompts.get(promptName:_:)",
+    "GET /api/public/v3/prompts": "v3.prompts.list(_:)",
+    "GET /api/public/v3/scores": "v3.scores.list(_:)",
+    "PATCH /api/public/annotation-queues/{queueId}/items/{itemId}": "annotationQueues.items.update(queueId:itemId:_:)",
+    "PATCH /api/public/media/{mediaId}": "media.update(mediaId:_:)",
+    "PATCH /api/public/scim/Groups/{groupId}": "scim.groups.update(groupId:_:_:)",
+    "PATCH /api/public/scim/Users/{userId}": "scim.users.update(userId:_:)",
+    "PATCH /api/public/score-configs/{configId}": "scoreConfigs.update(configId:_:)",
+    "PATCH /api/public/skills/{skillName}": "skills.update(skillName:_:)",
+    "PATCH /api/public/skills/{skillName}/versions/{skillVersion}": "skills.versions.update(skillName:skillVersion:_:)",
+    "PATCH /api/public/unstable/dashboard-widgets/{widgetId}": "unstable.dashboardWidgets.update(widgetId:_:)",
+    "PATCH /api/public/unstable/dashboards/{dashboardId}": "unstable.dashboards.update(dashboardId:_:)",
+    "PATCH /api/public/unstable/dashboards/{dashboardId}/placements/{placementId}": "unstable.dashboards.placements.update(dashboardId:placementId:_:)",
+    "PATCH /api/public/unstable/topic-facets/{facetId}": "unstable.topicFacets.update(facetId:_:)",
+    "PATCH /api/public/unstable/topic-maps/{mapId}": "unstable.topicMaps.update(mapId:_:)",
+    "PATCH /api/public/v2/evaluation-rules/{evaluationRuleId}": "v2.evaluationRules.update(evaluationRuleId:_:)",
+    "PATCH /api/public/v2/evaluators/{evaluatorId}": "v2.evaluators.update(evaluatorId:_:)",
+    "PATCH /api/public/v2/prompts/{promptName}/versions/{version}": "v2.prompts.versions.update(promptName:version:_:)",
+    "POST /api/public/annotation-queues": "annotationQueues.create(_:)",
+    "POST /api/public/annotation-queues/{queueId}/assignments": "annotationQueues.assignments.create(queueId:_:)",
+    "POST /api/public/annotation-queues/{queueId}/items": "annotationQueues.items.create(queueId:_:)",
+    "POST /api/public/comments": "comments.create(_:)",
+    "POST /api/public/dataset-items": "datasetItems.create(_:)",
+    "POST /api/public/feedback": "feedback.create(_:)",
+    "POST /api/public/media": "media.create(_:)",
+    "POST /api/public/models": "models.create(_:)",
+    "POST /api/public/otel/v1/traces": "otel.v1.traces.create(_:_:)",
+    "POST /api/public/projects": "projects.create(_:)",
+    "POST /api/public/projects/{projectId}/apiKeys": "projects.apiKeys.create(projectId:_:)",
+    "POST /api/public/scim/Groups": "scim.groups.create(_:)",
+    "POST /api/public/scim/Users": "scim.users.create(_:)",
+    "POST /api/public/score-configs": "scoreConfigs.create(_:)",
+    "POST /api/public/scores": "scores.create(_:)",
+    "POST /api/public/skills": "skills.create(_:)",
+    "POST /api/public/unstable/dashboard-widgets": "unstable.dashboardWidgets.create(_:)",
+    "POST /api/public/unstable/dashboards": "unstable.dashboards.create(_:)",
+    "POST /api/public/unstable/dashboards/{dashboardId}/placements": "unstable.dashboards.placements.create(dashboardId:_:)",
+    "POST /api/public/unstable/topic-facets": "unstable.topicFacets.create(_:)",
+    "POST /api/public/unstable/topic-map-previews": "unstable.topicMapPreviews.create(_:)",
+    "POST /api/public/unstable/topic-maps": "unstable.topicMaps.create(_:)",
+    "POST /api/public/unstable/topic-maps/{mapId}/refresh": "unstable.topicMaps.refresh(mapId:_:)",
+    "POST /api/public/v2/datasets": "v2.datasets.create(_:)",
+    "POST /api/public/v2/evaluation-rules": "v2.evaluationRules.create(_:)",
+    "POST /api/public/v2/evaluators": "v2.evaluators.create(_:)",
+    "POST /api/public/v2/prompts": "v2.prompts.create(_:)",
+    "PUT /api/public/integrations/blob-storage": "integrations.blobStorage.upsert(_:)",
+    "PUT /api/public/llm-connections": "llmConnections.upsert(_:)",
+    "PUT /api/public/models/{id}": "models.upsert(id:_:)",
+    "PUT /api/public/organizations/audit-log-export": "organizations.auditLogExport.upsert(_:)",
+    "PUT /api/public/organizations/llm-connections": "organizations.llmConnections.upsert(_:)",
+    "PUT /api/public/organizations/memberships": "organizations.memberships.upsert(_:)",
+    "PUT /api/public/organizations/models": "organizations.models.upsert(_:)",
+    "PUT /api/public/projects/{projectId}": "projects.update(projectId:_:)",
+    "PUT /api/public/projects/{projectId}/memberships": "projects.memberships.upsert(projectId:_:)",
+    "PUT /api/public/scim/Groups/{groupId}": "scim.groups.replace(groupId:_:_:)",
+    "PUT /api/public/scim/Users/{userId}": "scim.users.replace(userId:_:)"
+  },
+  "types": {
+    "AnnotationQueue": "AnnotationQueue",
+    "AnnotationQueueItem": "AnnotationQueueItem",
+    "ApiKeyDeletionResponse": "ApiKeyDeletionResponse",
+    "ApiKeyList": "ApiKeyList",
+    "ApiKeyResponse": "ApiKeyResponse",
+    "ApiKeySummary": "ApiKeySummary",
+    "AuditLogExportResponse": "AuditLogExportResponse",
+    "AuthenticationScheme": "AuthenticationScheme",
+    "BlobStorageIntegrationDeletionResponse": "BlobStorageIntegrationDeletionResponse",
+    "BlobStorageIntegrationResponse": "BlobStorageIntegrationResponse",
+    "BlobStorageIntegrationStatusResponse": "BlobStorageIntegrationStatusResponse",
+    "BlobStorageIntegrationsResponse": "BlobStorageIntegrationsResponse",
+    "BulkConfig": "BulkConfig",
+    "ChatMessage": "ChatMessage",
+    "ChatMessageWithPlaceholders": "ChatMessageWithPlaceholders",
+    "Comment": "Comment",
+    "ConfigCategory": "ConfigCategory",
+    "CreateAnnotationQueueAssignmentResponse": "CreateAnnotationQueueAssignmentResponse",
+    "CreateChatPromptRequest": "CreateChatPromptRequest",
+    "CreateCommentResponse": "CreateCommentResponse",
+    "CreateEvaluatorRequest": "CreateEvaluatorRequest",
+    "CreatePromptRequest": "CreatePromptRequest",
+    "CreateScoreBatchError": "CreateScoreBatchError",
+    "CreateScoreBatchResponse": "CreateScoreBatchResponse",
+    "CreateScoreBatchResults": "CreateScoreBatchResults",
+    "CreateScoreRequest": "CreateScoreRequest",
+    "CreateScoreValue": "CreateScoreValue",
+    "CreateScoresResponse": "CreateScoresResponse",
+    "CreateTextPromptRequest": "CreateTextPromptRequest",
+    "Creator": "Creator",
+    "CursorMeta": "CursorMeta",
+    "Dataset": "Dataset",
+    "DatasetItem": "DatasetItem",
+    "DatasetItemMediaReference": "DatasetItemMediaReference",
+    "DatasetItemMediaReferenceMedia": "DatasetItemMediaReferenceMedia",
+    "DecisionModelBooleanCriteria": "DecisionModelBooleanCriteria",
+    "DecisionModelBooleanCriterion": "DecisionModelBooleanCriterion",
+    "DecisionModelChoiceCriterion": "DecisionModelChoiceCriterion",
+    "DecisionModelEntry": "DecisionModelEntry",
+    "DecisionModelQuestion": "DecisionModelQuestion",
+    "DecisionModelScoreCriterion": "DecisionModelScoreCriterion",
+    "DeleteAnnotationQueueAssignmentResponse": "DeleteAnnotationQueueAssignmentResponse",
+    "DeleteAnnotationQueueItemResponse": "DeleteAnnotationQueueItemResponse",
+    "DeleteDatasetItemResponse": "DeleteDatasetItemResponse",
+    "DeleteLlmConnectionResponse": "DeleteLlmConnectionResponse",
+    "DeleteOrganizationModelResponse": "DeleteOrganizationModelResponse",
+    "DeleteSkillVersionResponse": "DeleteSkillVersionResponse",
+    "DeleteTraceResponse": "DeleteTraceResponse",
+    "DeletedEvaluationRule": "DeletedEvaluationRule",
+    "DeletedEvaluator": "DeletedEvaluator",
+    "EvaluationRule": "EvaluationRule",
+    "EvaluationRuleAssignment": "EvaluationRuleAssignment",
+    "EvaluationRuleEvaluatorAssignmentInput": "EvaluationRuleEvaluatorAssignmentInput",
+    "EvaluationRuleFilter": "EvaluationRuleFilter",
+    "EvaluationRuleReadFilter": "EvaluationRuleReadFilter",
+    "EvaluationRuleReadFilterBase": "EvaluationRuleReadFilterBase",
+    "EvaluationRuleReadFilterWithKey": "EvaluationRuleReadFilterWithKey",
+    "EvaluationRulesPage": "EvaluationRulesPage",
+    "Evaluator": "Evaluator",
+    "EvaluatorAssignment": "EvaluatorAssignment",
+    "EvaluatorChatMessage": "EvaluatorChatMessage",
+    "EvaluatorChatPromptInput": "EvaluatorChatPromptInput",
+    "EvaluatorModelConfig": "EvaluatorModelConfig",
+    "EvaluatorOutputDefinition": "EvaluatorOutputDefinition",
+    "EvaluatorVersion": "EvaluatorVersion",
+    "EvaluatorVersionsPage": "EvaluatorVersionsPage",
+    "EvaluatorsPage": "EvaluatorsPage",
+    "Experiment": "Experiment",
+    "ExperimentItem": "ExperimentItem",
+    "ExperimentItemsResponse": "ExperimentItemsResponse",
+    "ExperimentsResponse": "ExperimentsResponse",
+    "ExperimentsResponseMeta": "ExperimentsResponseMeta",
+    "FilterConfig": "FilterConfig",
+    "GetCommentsResponse": "GetCommentsResponse",
+    "GetMediaResponse": "GetMediaResponse",
+    "GetMediaUploadUrlResponse": "GetMediaUploadUrlResponse",
+    "GetScoresV3Meta": "GetScoresV3Meta",
+    "GetScoresV3Response": "GetScoresV3Response",
+    "GroupMeta": "GroupMeta",
+    "HealthResponse": "HealthResponse",
+    "LegacyPromptVariableMapping": "LegacyPromptVariableMapping",
+    "LlmConnection": "LlmConnection",
+    "MembershipDeletionResponse": "MembershipDeletionResponse",
+    "MembershipResponse": "MembershipResponse",
+    "MembershipsResponse": "MembershipsResponse",
+    "MetricsV2Response": "MetricsV2Response",
+    "Model": "Model",
+    "ModelPrice": "ModelPrice",
+    "ObservationV2": "ObservationV2",
+    "ObservationsV2Meta": "ObservationsV2Meta",
+    "ObservationsV2Response": "ObservationsV2Response",
+    "Organization": "Organization",
+    "OrganizationApiKey": "OrganizationApiKey",
+    "OrganizationApiKeysResponse": "OrganizationApiKeysResponse",
+    "OrganizationModel": "OrganizationModel",
+    "OrganizationProject": "OrganizationProject",
+    "OrganizationProjectsResponse": "OrganizationProjectsResponse",
+    "OtelAttribute": "OtelAttribute",
+    "OtelAttributeValue": "OtelAttributeValue",
+    "OtelResource": "OtelResource",
+    "OtelResourceSpan": "OtelResourceSpan",
+    "OtelScope": "OtelScope",
+    "OtelScopeSpan": "OtelScopeSpan",
+    "OtelSpan": "OtelSpan",
+    "PaginatedAnnotationQueueItems": "PaginatedAnnotationQueueItems",
+    "PaginatedAnnotationQueues": "PaginatedAnnotationQueues",
+    "PaginatedDatasetItems": "PaginatedDatasetItems",
+    "PaginatedDatasets": "PaginatedDatasets",
+    "PaginatedLlmConnections": "PaginatedLlmConnections",
+    "PaginatedModels": "PaginatedModels",
+    "PaginatedOrganizationModels": "PaginatedOrganizationModels",
+    "PlaceholderMessage": "PlaceholderMessage",
+    "PricingTier": "PricingTier",
+    "PricingTierAttributeCondition": "PricingTierAttributeCondition",
+    "PricingTierCondition": "PricingTierCondition",
+    "PricingTierConditionInput": "PricingTierConditionInput",
+    "PricingTierInput": "PricingTierInput",
+    "PricingTierUsageCondition": "PricingTierUsageCondition",
+    "PricingTierUsageConditionInput": "PricingTierUsageConditionInput",
+    "Project": "Project",
+    "ProjectDeletionResponse": "ProjectDeletionResponse",
+    "Projects": "Projects",
+    "Prompt": "Prompt",
+    "PromptMeta": "PromptMeta",
+    "PromptMetaListResponse": "PromptMetaListResponse",
+    "PromptMetaListV3Meta": "PromptMetaListV3Meta",
+    "PromptMetaListV3Response": "PromptMetaListV3Response",
+    "PromptMetaV3": "PromptMetaV3",
+    "PromptVariableMapping": "PromptVariableMapping",
+    "PromptVariableMappingInput": "PromptVariableMappingInput",
+    "PromptVariableMappingRead": "PromptVariableMappingRead",
+    "PublicEvaluatorOutputDefinition": "PublicEvaluatorOutputDefinition",
+    "ResourceMeta": "ResourceMeta",
+    "ResourceType": "ResourceType",
+    "ResourceTypesResponse": "ResourceTypesResponse",
+    "SchemaExtension": "SchemaExtension",
+    "SchemaResource": "SchemaResource",
+    "SchemasResponse": "SchemasResponse",
+    "ScimEmail": "ScimEmail",
+    "ScimFeatureSupport": "ScimFeatureSupport",
+    "ScimGroup": "ScimGroup",
+    "ScimGroupMember": "ScimGroupMember",
+    "ScimGroupMemberReference": "ScimGroupMemberReference",
+    "ScimGroupsListResponse": "ScimGroupsListResponse",
+    "ScimName": "ScimName",
+    "ScimPatchOperation": "ScimPatchOperation",
+    "ScimUser": "ScimUser",
+    "ScimUsersListResponse": "ScimUsersListResponse",
+    "ScoreConfig": "ScoreConfig",
+    "ScoreConfigs": "ScoreConfigs",
+    "ScoreSubjectV3": "ScoreSubjectV3",
+    "ScoreV3": "ScoreV3",
+    "ServiceProviderConfig": "ServiceProviderConfig",
+    "SkillFile": "SkillFile",
+    "SkillFileContent": "SkillFileContent",
+    "SkillFileContentsResponse": "SkillFileContentsResponse",
+    "SkillListPagination": "SkillListPagination",
+    "SkillMeta": "SkillMeta",
+    "SkillMetaListResponse": "SkillMetaListResponse",
+    "SkillVersion": "SkillVersion",
+    "SkillVersionFileCreateInput": "SkillVersionFileCreateInput",
+    "SkillVersionFileInput": "SkillVersionFileInput",
+    "SkillVersionFileReference": "SkillVersionFileReference",
+    "SubmitFeedbackResponse": "SubmitFeedbackResponse",
+    "UpdateCodeEvaluatorRequest": "UpdateCodeEvaluatorRequest",
+    "UpdateDecisionModelEvaluatorRequest": "UpdateDecisionModelEvaluatorRequest",
+    "UpdateEvaluatorMetadataRequest": "UpdateEvaluatorMetadataRequest",
+    "UpdateEvaluatorRequest": "UpdateEvaluatorRequest",
+    "UpdateLlmAsJudgeEvaluatorRequest": "UpdateLlmAsJudgeEvaluatorRequest",
+    "UserMeta": "UserMeta",
+    "unstableBillableUnitsResponse": "UnstableBillableUnitsResponse",
+    "unstableBillableUnitsRow": "UnstableBillableUnitsRow",
+    "unstableCreateDashboardPlacementRequest": "UnstableCreateDashboardPlacementRequest",
+    "unstableCreateTopicMapRequest": "UnstableCreateTopicMapRequest",
+    "unstableDashboard": "UnstableDashboard",
+    "unstableDashboardDefinition": "UnstableDashboardDefinition",
+    "unstableDashboardList": "UnstableDashboardList",
+    "unstableDashboardMarkdownConfig": "UnstableDashboardMarkdownConfig",
+    "unstableDashboardMultiQueryConfig": "UnstableDashboardMultiQueryConfig",
+    "unstableDashboardMultiQueryDisplay": "UnstableDashboardMultiQueryDisplay",
+    "unstableDashboardMultiQueryFormula": "UnstableDashboardMultiQueryFormula",
+    "unstableDashboardMultiQueryOrder": "UnstableDashboardMultiQueryOrder",
+    "unstableDashboardMultiQueryTabMetric": "UnstableDashboardMultiQueryTabMetric",
+    "unstableDashboardMultiQueryTabSource": "UnstableDashboardMultiQueryTabSource",
+    "unstableDashboardPlacement": "UnstableDashboardPlacement",
+    "unstableDashboardWidget": "UnstableDashboardWidget",
+    "unstableDashboardWidgetChartConfig": "UnstableDashboardWidgetChartConfig",
+    "unstableDashboardWidgetChartConfigInput": "UnstableDashboardWidgetChartConfigInput",
+    "unstableDashboardWidgetChartThreshold": "UnstableDashboardWidgetChartThreshold",
+    "unstableDashboardWidgetDefaultSort": "UnstableDashboardWidgetDefaultSort",
+    "unstableDashboardWidgetDimension": "UnstableDashboardWidgetDimension",
+    "unstableDashboardWidgetFilter": "UnstableDashboardWidgetFilter",
+    "unstableDashboardWidgetList": "UnstableDashboardWidgetList",
+    "unstableDashboardWidgetMetric": "UnstableDashboardWidgetMetric",
+    "unstableDashboardWidgetRead": "UnstableDashboardWidgetRead",
+    "unstableDeleteDashboardPlacementResponse": "UnstableDeleteDashboardPlacementResponse",
+    "unstableDeleteDashboardResponse": "UnstableDeleteDashboardResponse",
+    "unstableDeleteDashboardWidgetResponse": "UnstableDeleteDashboardWidgetResponse",
+    "unstableDeleteTopicMapResponse": "UnstableDeleteTopicMapResponse",
+    "unstableInvalidDashboardWidget": "UnstableInvalidDashboardWidget",
+    "unstableMarkdownWidget": "UnstableMarkdownWidget",
+    "unstableMultiQueryWidget": "UnstableMultiQueryWidget",
+    "unstablePreviewTopicMapResponse": "UnstablePreviewTopicMapResponse",
+    "unstableRefreshTopicMapResponse": "UnstableRefreshTopicMapResponse",
+    "unstableTopic": "UnstableTopic",
+    "unstableTopicAssignment": "UnstableTopicAssignment",
+    "unstableTopicAssignmentList": "UnstableTopicAssignmentList",
+    "unstableTopicAssignmentTopic": "UnstableTopicAssignmentTopic",
+    "unstableTopicFacet": "UnstableTopicFacet",
+    "unstableTopicFacetClustering": "UnstableTopicFacetClustering",
+    "unstableTopicFacetClusteringInput": "UnstableTopicFacetClusteringInput",
+    "unstableTopicFacetCounts": "UnstableTopicFacetCounts",
+    "unstableTopicFacetDetail": "UnstableTopicFacetDetail",
+    "unstableTopicFacetDisplay": "UnstableTopicFacetDisplay",
+    "unstableTopicFacetDisplayInput": "UnstableTopicFacetDisplayInput",
+    "unstableTopicFacetLabelOption": "UnstableTopicFacetLabelOption",
+    "unstableTopicFacetLabels": "UnstableTopicFacetLabels",
+    "unstableTopicFacetLabelsInput": "UnstableTopicFacetLabelsInput",
+    "unstableTopicFacetList": "UnstableTopicFacetList",
+    "unstableTopicFacetOutputConfig": "UnstableTopicFacetOutputConfig",
+    "unstableTopicFacetOutputConfigInput": "UnstableTopicFacetOutputConfigInput",
+    "unstableTopicFacetOutputDefinition": "UnstableTopicFacetOutputDefinition",
+    "unstableTopicFacetOutputDefinitionInput": "UnstableTopicFacetOutputDefinitionInput",
+    "unstableTopicFacetRef": "UnstableTopicFacetRef",
+    "unstableTopicFacetVersion": "UnstableTopicFacetVersion",
+    "unstableTopicList": "UnstableTopicList",
+    "unstableTopicMap": "UnstableTopicMap",
+    "unstableTopicMapDetail": "UnstableTopicMapDetail",
+    "unstableTopicMapFacet": "UnstableTopicMapFacet",
+    "unstableTopicMapList": "UnstableTopicMapList",
+    "unstableTopicMapPreviewCoverage": "UnstableTopicMapPreviewCoverage",
+    "unstableTopicMapPreviewTrace": "UnstableTopicMapPreviewTrace",
+    "unstableTopicMapRefresh": "UnstableTopicMapRefresh",
+    "unstableTopicMapRefreshAttempt": "UnstableTopicMapRefreshAttempt",
+    "unstableTopicMapRefreshRun": "UnstableTopicMapRefreshRun",
+    "unstableTopicResultListMeta": "UnstableTopicResultListMeta",
+    "unstableTopicSnapshotSummarize": "UnstableTopicSnapshotSummarize",
+    "unstableTopicStatusCounts": "UnstableTopicStatusCounts",
+    "unstableTopicSummary": "UnstableTopicSummary",
+    "unstableTopicSummaryList": "UnstableTopicSummaryList",
+    "unstableTopicWindow": "UnstableTopicWindow",
+    "unstableTopicWithStatus": "UnstableTopicWithStatus",
+    "unstableWidgetDefinition": "UnstableWidgetDefinition",
+    "utilsMetaResponse": "PageMeta"
+  }
+}

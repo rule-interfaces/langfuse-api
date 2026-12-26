@@ -1,0 +1,363 @@
+{
+  "namespace": "Langfuse",
+  "root": "/api/public",
+  "operations": {
+    "PUT /api/public/organizations/audit-log-export": "upsert",
+    "PUT /api/public/integrations/blob-storage": "upsert",
+    "PUT /api/public/llm-connections": "upsert",
+    "PUT /api/public/organizations/llm-connections": "upsert",
+    "PUT /api/public/models/{id}": "upsert",
+    "PUT /api/public/organizations/models": "upsert",
+    "PUT /api/public/organizations/memberships": "upsert",
+    "PUT /api/public/projects/{projectId}/memberships": "upsert",
+    "PUT /api/public/projects/{projectId}": "update"
+  },
+  "steps": {
+    "/api/public/annotation-queues/{queueId}": "annotationQueue",
+    "/api/public/annotation-queues/{queueId}/items/{itemId}": "item",
+    "/api/public/comments/{commentId}": "comment",
+    "/api/public/media/{mediaId}": "media",
+    "/api/public/projects/{projectId}": "project",
+    "/api/public/projects/{projectId}/apiKeys/{apiKeyId}": "apiKey",
+    "/api/public/scim/Groups/{groupId}": "group",
+    "/api/public/scim/Users/{userId}": "user",
+    "/api/public/scores/{scoreId}": "score",
+    "/api/public/traces/{traceId}": "trace",
+    "/api/public/skills/{skillName}": "skill",
+    "/api/public/skills/{skillName}/versions/{skillVersion}": "version",
+    "/api/public/v2/datasets/{datasetName}": "dataset",
+    "/api/public/v2/evaluation-rules/{evaluationRuleId}": "evaluationRule",
+    "/api/public/v2/evaluators/{evaluatorId}": "evaluator",
+    "/api/public/v2/prompts/{promptName}": "prompt",
+    "/api/public/v2/prompts/{promptName}/versions/{version}": "version",
+    "/api/public/score-configs/{configId}": "scoreConfig",
+    "/api/public/unstable/dashboard-widgets/{widgetId}": "dashboardWidget",
+    "/api/public/unstable/dashboards/{dashboardId}": "dashboard",
+    "/api/public/unstable/dashboards/{dashboardId}/placements/{placementId}": "placement",
+    "/api/public/unstable/topic-facets/{facetId}": "topicFacet",
+    "/api/public/unstable/topic-maps/{mapId}": "topicMap",
+    "/api/public/unstable/topics/{topicStableId}": "topic"
+  },
+  "types": {
+    "utilsMetaResponse": "PageMeta"
+  },
+  "corrections": {
+    "paths": {
+      "/api/public/annotation-queues": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/annotation-queues/{queueId}/items": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/comments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/dataset-items": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v2/datasets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v2/evaluation-rules": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v2/evaluators": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v2/evaluators/{evaluatorId}/versions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/experiments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/experiment-items": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/llm-connections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/organizations/llm-connections": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/models": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/organizations/models": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v2/observations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/integrations/blob-storage": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/organizations/memberships": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/projects/{projectId}/memberships": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/organizations/projects": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/organizations/apiKeys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/projects/{projectId}/apiKeys": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v3/prompts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v2/prompts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/scim/Users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/scim/Groups": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/scim/ResourceTypes": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/scim/Schemas": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/score-configs": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v3/scores": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/skills": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/unstable/dashboard-widgets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/unstable/dashboards": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/unstable/topic-maps": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/unstable/topic-facets": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/unstable/topics": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/unstable/topic-summaries": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/unstable/topic-assignments": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/api/public/v2/prompts/{name}/versions/{version}": null,
+      "/api/public/v2/prompts/{promptName}/versions/{version}": {
+        "patch": {
+          "description": "Update labels for a specific prompt version",
+          "operationId": "promptVersion_update",
+          "tags": [
+            "PromptVersion"
+          ],
+          "parameters": [
+            {
+              "name": "promptName",
+              "in": "path",
+              "description": "The name of the prompt. If the prompt is in a folder (e.g., \"folder/subfolder/prompt-name\"), \nthe folder path must be URL encoded.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "version",
+              "in": "path",
+              "description": "Version of the prompt to update",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Prompt"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "401": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "403": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "404": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "405": {
+              "description": "",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            }
+          },
+          "security": [
+            {
+              "BasicAuth": []
+            }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "newLabels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true,
+                      "description": "New labels for the prompt version. Labels are unique across versions. The \"latest\" label is reserved and managed by Langfuse. A version can have at most 4000 labels."
+                    },
+                    "removeLabels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "nullable": true,
+                      "description": "Labels to remove from the prompt version. The \"latest\" label is reserved and managed by Langfuse."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/public/otel/v1/traces": {
+        "post": {
+          "parameters": [
+            {
+              "name": "x-langfuse-ingestion-version",
+              "in": "header",
+              "description": "Direct exporters send 4.",
+              "required": false,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
