@@ -76,7 +76,7 @@ extension LangfuseContracts.API.LlmConnections.Request {
         @Named("secretKey")
         public var secretKey: String
         @Named("baseURL")
-        public var baseURL: String?
+        public var baseUrl: String?
         @Named("customModels")
         public var customModels: [String]?
         @Named("withDefaultModels")
@@ -89,7 +89,7 @@ extension LangfuseContracts.API.LlmConnections.Request {
             provider: String,
             adapter: LangfuseContracts.API.LlmConnections.Request.Upsert.Adapter,
             secretKey: String,
-            baseURL: String? = nil,
+            baseUrl: String? = nil,
             customModels: [String]? = nil,
             withDefaultModels: Bool? = nil,
             extraHeaders: [String: String]? = nil,
@@ -98,7 +98,7 @@ extension LangfuseContracts.API.LlmConnections.Request {
             self.provider = provider
             self.adapter = adapter
             self.secretKey = secretKey
-            self.baseURL = baseURL
+            self.baseUrl = baseUrl
             self.customModels = customModels
             self.withDefaultModels = withDefaultModels
             self.extraHeaders = extraHeaders

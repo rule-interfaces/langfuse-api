@@ -24,7 +24,7 @@ extension Langfuse {
         @Named("updatedAt")
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         @Named("baseURL")
-        public var baseURL: String?
+        public var baseUrl: String?
         public var config: JSON?
 
         public init(
@@ -37,7 +37,7 @@ extension Langfuse {
             extraHeaderKeys: [String],
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            baseURL: String? = nil,
+            baseUrl: String? = nil,
             config: JSON? = nil
         ) {
             self.id = id
@@ -49,7 +49,7 @@ extension Langfuse {
             self.extraHeaderKeys = extraHeaderKeys
             self.createdAt = createdAt
             self.updatedAt = updatedAt
-            self.baseURL = baseURL
+            self.baseUrl = baseUrl
             self.config = config
         }
     }
