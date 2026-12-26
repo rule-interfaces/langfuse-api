@@ -1,25 +1,27 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PricingTier: Hashable, Sendable, JSON.Coded {
+    public struct OrganizationProject: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var name: String
-        @Named("isDefault")
-        public var isDefault: Bool
-        public var priority: Int64
-        public var conditions: [Langfuse.PricingTierCondition]
-        public var prices: [String: Double]
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("updatedAt")
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var metadata: JSON?
 
-        public init(id: String, name: String, isDefault: Bool, priority: Int64, conditions: [Langfuse.PricingTierCondition], prices: [String: Double]) {
+        public init(id: String, name: String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, metadata: JSON? = nil) {
             self.id = id
             self.name = name
-            self.isDefault = isDefault
-            self.priority = priority
-            self.conditions = conditions
-            self.prices = prices
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.metadata = metadata
         }
     }
 }

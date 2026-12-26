@@ -3,23 +3,31 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableDashboardWidgetDefaultSort: Hashable, Sendable, JSON.Coded {
-        public var column: String
-        public var order: Langfuse.UnstableDashboardWidgetDefaultSort.Order
+    public struct UnstableDashboardWidgetChartThreshold: Hashable, Sendable, JSON.Coded {
+        public var value: Double
+        public var `operator`: Langfuse.UnstableDashboardWidgetChartThreshold.Operator
+        public var color: String
+        public var label: String?
 
-        public init(column: String, order: Langfuse.UnstableDashboardWidgetDefaultSort.Order) {
-            self.column = column
-            self.order = order
+        public init(value: Double, operator: Langfuse.UnstableDashboardWidgetChartThreshold.Operator, color: String, label: String? = nil) {
+            self.value = value
+            self.`operator` = `operator`
+            self.color = color
+            self.label = label
         }
     }
 }
 
-extension Langfuse.UnstableDashboardWidgetDefaultSort.Order {
+extension Langfuse.UnstableDashboardWidgetChartThreshold.Operator {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "ASC": .asc
-            case "DESC": .desc
+            case "GT": .gt
+            case "GTE": .gte
+            case "LT": .lt
+            case "LTE": .lte
+            case "EQ": .eq
+            case "NEQ": .neq
             default: .other(rawValue)
             }
     }
@@ -28,17 +36,25 @@ extension Langfuse.UnstableDashboardWidgetDefaultSort.Order {
 
     public var description: String {
         switch self {
-        case .asc: "ASC"
-        case .desc: "DESC"
+        case .gt: "GT"
+        case .gte: "GTE"
+        case .lt: "LT"
+        case .lte: "LTE"
+        case .eq: "EQ"
+        case .neq: "NEQ"
         case .other(let value): value
         }
     }
 }
 
-extension Langfuse.UnstableDashboardWidgetDefaultSort {
-    public enum Order: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case asc
-        case desc
+extension Langfuse.UnstableDashboardWidgetChartThreshold {
+    public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case gt
+        case gte
+        case lt
+        case lte
+        case eq
+        case neq
         case other(String)
     }
 }

@@ -11,5 +11,5 @@ extension Langfuse.Path {
 }
 
 extension Langfuse.Path.Scores {
-    public func create(_ request: [Langfuse.CreateScoreRequest]) async throws(Langfuse.Failure) -> Langfuse.CreateScoresResponse { try await self.contract.scores.create(request) }
+    public func create(_ request: Langfuse.CreateScoresRequest) async throws(Langfuse.Failure) -> Langfuse.CreateScoresResponse { try await self.contract.scores.create(request) }
 }

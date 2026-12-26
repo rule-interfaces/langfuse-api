@@ -347,11 +347,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Left out
 
 - The older calls the server still answers and Langfuse's description does not state: among them `POST /api/public/ingestion`, the calls under `/api/public/observations`, `/api/public/sessions`, `/api/public/datasets` and `/api/public/metrics`, and `GET /api/public/traces`. Their successors under `v2` and `v3` are here where the description states one.
-- `POST /api/public/scores` with one score instead of a list: send a list of one.
 - Traces as Protocol Buffers on `POST /api/public/otel/v1/traces`: this package sends JSON.
 
 ## Notice
 
 `Tests/Fixtures/openapi.yml` is Langfuse's own description, 144 operations, copied unchanged from [langfuse/langfuse](https://github.com/langfuse/langfuse/blob/0e8f55aa941ed37eeb4a82f0b1ab8b4981fda6a5/web/public/generated/api/openapi.yml). It keeps its own licence, the MIT License in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Langfuse, which neither makes nor endorses it.
 
-The description names the project id as the user name. For a key of a project the server takes the public key, so `Langfuse.client(at:public:secret:over:)` sends that. The other corrections are in `Tests/Fixtures/profile.json`. `swift run --traits Generator "Langfuse Generator" generate --description Tests/Fixtures/openapi.yml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+The description names the project id as the user name. For a key of a project the server takes the public key, so `Langfuse.client(at:public:secret:over:)` sends that. The server takes one score or a list at `POST /api/public/scores`, where the description states only the list, so the body is a choice of the two. The other corrections are in `Tests/Fixtures/profile.json`. `swift run --traits Generator "Langfuse Generator" generate --description Tests/Fixtures/openapi.yml` writes the code again, and `coverage` in the place of `generate` lists what is missing.

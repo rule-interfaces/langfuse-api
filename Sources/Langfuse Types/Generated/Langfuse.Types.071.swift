@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeleteSkillVersionResponse: Hashable, Sendable, JSON.Coded {
-        public var deleted: Bool
+    public struct SkillMetaListResponse: Hashable, Sendable, JSON.Coded {
+        public var data: [Langfuse.SkillMeta]
+        public var meta: Langfuse.SkillListPagination
 
-        public init(deleted: Bool) {
-            self.deleted = deleted
+        public init(data: [Langfuse.SkillMeta], meta: Langfuse.SkillListPagination) {
+            self.data = data
+            self.meta = meta
         }
     }
 }

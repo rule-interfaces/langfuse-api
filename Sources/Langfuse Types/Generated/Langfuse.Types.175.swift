@@ -1,44 +1,22 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableTopicSnapshotSummarize: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64
-        public var selection: Langfuse.UnstableTopicSnapshotSummarize.Selection
+    public struct UnstableTopicMapRefresh: Hashable, Sendable, JSON.Coded {
+        public var running: Bool
+        public var runs: [Langfuse.UnstableTopicMapRefreshAttempt]?
+        @Named("availableAt")
+        public var availableAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(limit: Int64, selection: Langfuse.UnstableTopicSnapshotSummarize.Selection) {
-            self.limit = limit
-            self.selection = selection
+        public init(running: Bool, runs: [Langfuse.UnstableTopicMapRefreshAttempt]? = nil, availableAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil) {
+            self.running = running
+            self.runs = runs
+            self.availableAt = availableAt
         }
-    }
-}
-
-extension Langfuse.UnstableTopicSnapshotSummarize.Selection {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "random": .random
-            case "latest": .latest
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .random: "random"
-        case .latest: "latest"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Langfuse.UnstableTopicSnapshotSummarize {
-    public enum Selection: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case random
-        case latest
-        case other(String)
     }
 }

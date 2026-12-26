@@ -19,6 +19,18 @@ extension `Langfuse.API Tests` {
     }
 
     @Test
+    func `scores are sent as one score or as a list of them`() throws {
+        let score = Langfuse.CreateScoreRequest(name: "quality", value: .number(1))
+        let one = #"{"name":"quality","value":1.0}"#
+        for (request, body) in [(Langfuse.CreateScoresRequest.createScoreRequest(score), one), (.list([score, score]), "[\(one),\(one)]")] {
+            let sent = try Langfuse.API.router.request(for: .scores(.create(request)))
+
+            #expect(Swift::String(decoding: (sent.content ?? []).map(\.bitPattern), as: UTF8.self) == body)
+            #expect(try Langfuse.API.router.call(for: sent) == .scores(.create(request)))
+        }
+    }
+
+    @Test
     func `a page of a list gives its items and its bounds`() async throws {
         let langfuse = Self.answering(.ok, #"{"data":[],"meta":{"page":2,"limit":10,"totalItems":11,"totalPages":2}}"#)
         let page = try await langfuse.annotationQueues.list(page: 2, limit: 10)
@@ -29,7 +41,7 @@ extension `Langfuse.API Tests` {
 
     @Test
     func `several scores are sent as a list`() throws {
-        let call = Langfuse.API.Call.scores(.create(.init([])))
+        let call = Langfuse.API.Call.scores(.create(.list([])))
         let request = try Langfuse.API.router.request(for: call)
 
         #expect(request.method == .post)

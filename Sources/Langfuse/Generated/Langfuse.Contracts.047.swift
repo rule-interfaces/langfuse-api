@@ -10,7 +10,7 @@ extension LangfuseContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Scores: Scores.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: [Langfuse.CreateScoreRequest]) async throws(Langfuse.Failure) -> Langfuse.CreateScoresResponse
+            func create(_ request: Langfuse.CreateScoresRequest) async throws(Langfuse.Failure) -> Langfuse.CreateScoresResponse
             func delete(scoreId: String) async throws(Langfuse.Failure)
         }
     }
@@ -23,7 +23,7 @@ extension LangfuseContracts.API.Scores.Create: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "api/public/scores"
-        HTTP.Body.json([Langfuse.CreateScoreRequest].self)
+        HTTP.Body.json(Langfuse.CreateScoresRequest.self)
     }
 }
 

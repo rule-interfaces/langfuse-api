@@ -7,21 +7,42 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationProject: Hashable, Sendable, JSON.Coded {
+    public struct OrganizationApiKey: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var name: String
         @Named("createdAt")
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        @Named("updatedAt")
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var metadata: JSON?
+        @Named("publicKey")
+        public var publicKey: String
+        @Named("displaySecretKey")
+        public var displaySecretKey: String
+        @Named("expiresAt")
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("lastUsedAt")
+        public var lastUsedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var name: String?
+        public var note: String?
+        public var role: String?
 
-        public init(id: String, name: String, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, metadata: JSON? = nil) {
+        public init(
+            id: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            publicKey: String,
+            displaySecretKey: String,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            lastUsedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            name: String? = nil,
+            note: String? = nil,
+            role: String? = nil
+        ) {
             self.id = id
-            self.name = name
             self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.metadata = metadata
+            self.publicKey = publicKey
+            self.displaySecretKey = displaySecretKey
+            self.expiresAt = expiresAt
+            self.lastUsedAt = lastUsedAt
+            self.name = name
+            self.note = note
+            self.role = role
         }
     }
 }

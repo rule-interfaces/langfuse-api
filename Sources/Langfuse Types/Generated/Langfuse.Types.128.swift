@@ -4,61 +4,74 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UpdateLlmAsJudgeEvaluatorRequest: Hashable, Sendable, JSON.Coded {
-        public let type: Langfuse.UpdateLlmAsJudgeEvaluatorRequest.TypeValue
-        public var prompt: Langfuse.EvaluatorChatPromptInput
-        @Named("outputDefinition")
-        public var outputDefinition: Langfuse.EvaluatorOutputDefinition
+    public struct UpdateCodeEvaluatorRequest: Hashable, Sendable, JSON.Coded {
+        public let type: Langfuse.UpdateCodeEvaluatorRequest.TypeValue
+        @Named("sourceCode")
+        public var sourceCode: String
+        @Named("sourceCodeLanguage")
+        public var sourceCodeLanguage: Langfuse.UpdateCodeEvaluatorRequest.SourceCodeLanguage
         public var name: String?
         public var description: String?
-        @Named("modelConfig")
-        public var modelConfig: Langfuse.EvaluatorModelConfig?
-        @Named("variableMapping")
-        public var variableMapping: [Langfuse.PromptVariableMappingInput]?
 
-        public init(
-            prompt: Langfuse.EvaluatorChatPromptInput,
-            outputDefinition: Langfuse.EvaluatorOutputDefinition,
-            name: String? = nil,
-            description: String? = nil,
-            modelConfig: Langfuse.EvaluatorModelConfig? = nil,
-            variableMapping: [Langfuse.PromptVariableMappingInput]? = nil
-        ) {
-            self.prompt = prompt
-            self.outputDefinition = outputDefinition
+        public init(sourceCode: String, sourceCodeLanguage: Langfuse.UpdateCodeEvaluatorRequest.SourceCodeLanguage, name: String? = nil, description: String? = nil) {
+            self.sourceCode = sourceCode
+            self.sourceCodeLanguage = sourceCodeLanguage
             self.name = name
             self.description = description
-            self.modelConfig = modelConfig
-            self.variableMapping = variableMapping
-            self.type = .llmAsJudge
+            self.type = .code
         }
 
         private init(
-            type: Langfuse.UpdateLlmAsJudgeEvaluatorRequest.TypeValue,
-            prompt: Langfuse.EvaluatorChatPromptInput,
-            outputDefinition: Langfuse.EvaluatorOutputDefinition,
+            type: Langfuse.UpdateCodeEvaluatorRequest.TypeValue,
+            sourceCode: String,
+            sourceCodeLanguage: Langfuse.UpdateCodeEvaluatorRequest.SourceCodeLanguage,
             name: String?,
-            description: String?,
-            modelConfig: Langfuse.EvaluatorModelConfig?,
-            variableMapping: [Langfuse.PromptVariableMappingInput]?
+            description: String?
         ) {
             self.type = type
-            self.prompt = prompt
-            self.outputDefinition = outputDefinition
+            self.sourceCode = sourceCode
+            self.sourceCodeLanguage = sourceCodeLanguage
             self.name = name
             self.description = description
-            self.modelConfig = modelConfig
-            self.variableMapping = variableMapping
         }
     }
 }
 
-extension Langfuse.UpdateLlmAsJudgeEvaluatorRequest.TypeValue {
+extension Langfuse.UpdateCodeEvaluatorRequest.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Langfuse.UpdateLlmAsJudgeEvaluatorRequest {
+extension Langfuse.UpdateCodeEvaluatorRequest.SourceCodeLanguage {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "PYTHON": .python
+            case "TYPESCRIPT": .typescript
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .python: "PYTHON"
+        case .typescript: "TYPESCRIPT"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Langfuse.UpdateCodeEvaluatorRequest {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case llmAsJudge = "llm_as_judge"
+        case code
+    }
+}
+
+extension Langfuse.UpdateCodeEvaluatorRequest {
+    public enum SourceCodeLanguage: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case python
+        case typescript
+        case other(String)
     }
 }

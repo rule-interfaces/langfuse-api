@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScoreConfigs: Hashable, Sendable, JSON.Coded {
-        public var data: [Langfuse.ScoreConfig]
-        public var meta: Langfuse.PageMeta
+    public struct ConfigCategory: Hashable, Sendable, JSON.Coded {
+        public var value: Double
+        public var label: String
 
-        public init(data: [Langfuse.ScoreConfig], meta: Langfuse.PageMeta) {
-            self.data = data
-            self.meta = meta
+        public init(value: Double, label: String) {
+            self.value = value
+            self.label = label
         }
     }
 }

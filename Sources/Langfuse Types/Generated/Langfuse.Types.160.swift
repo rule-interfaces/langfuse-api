@@ -3,15 +3,25 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateScoreBatchResults: Hashable, Sendable, JSON.Coded {
-        public var accepted: Int64
-        public var rejected: Int64
-        public var errors: [Langfuse.CreateScoreBatchError]
+    public struct CreateScoreBatchResponse: Hashable, Sendable, JSON.Coded {
+        public let message: Langfuse.CreateScoreBatchResponse.Message
 
-        public init(accepted: Int64, rejected: Int64, errors: [Langfuse.CreateScoreBatchError]) {
-            self.accepted = accepted
-            self.rejected = rejected
-            self.errors = errors
+        public init() {
+            self.message = .accepted
         }
+
+        private init(message: Langfuse.CreateScoreBatchResponse.Message) {
+            self.message = message
+        }
+    }
+}
+
+extension Langfuse.CreateScoreBatchResponse.Message {
+    public var description: String { rawValue }
+}
+
+extension Langfuse.CreateScoreBatchResponse {
+    public enum Message: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case accepted = "Accepted"
     }
 }

@@ -1,22 +1,30 @@
-import Coder_Macros
 public import JSON
-public import JSON_Macros
 
 extension Langfuse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PageMeta: Hashable, Sendable, JSON.Coded {
-        public var page: Int64
-        public var limit: Int64
-        @Named("totalItems")
-        public var totalItems: Int64
-        @Named("totalPages")
-        public var totalPages: Int64
+    public enum PricingTierConditionInput: Hashable, Sendable, JSON.Coded {
+        indirect case pricingTierUsageConditionInput(Langfuse.PricingTierUsageConditionInput)
+        indirect case pricingTierAttributeCondition(Langfuse.PricingTierAttributeCondition)
+        case other(JSON)
+    }
+}
 
-        public init(page: Int64, limit: Int64, totalItems: Int64, totalPages: Int64) {
-            self.page = page
-            self.limit = limit
-            self.totalItems = totalItems
-            self.totalPages = totalPages
-        }
+extension Langfuse.PricingTierConditionInput {
+    public static var coder: Langfuse.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["operator"] == .string("in") { return .pricingTierAttributeCondition(try Langfuse.PricingTierAttributeCondition.coder.parse(json: json)) }
+                if json.isObject && Langfuse.has(json, ["usageDetailPattern", "operator", "value"]) {
+                    return .pricingTierUsageConditionInput(try Langfuse.PricingTierUsageConditionInput.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .pricingTierUsageConditionInput(let value): try Langfuse.PricingTierUsageConditionInput.coder.json(value)
+                case .pricingTierAttributeCondition(let value): try Langfuse.PricingTierAttributeCondition.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

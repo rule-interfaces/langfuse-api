@@ -1,65 +1,30 @@
 public import JSON
-public import JSON_Macros
 
 extension Langfuse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct PricingTierAttributeCondition: Hashable, Sendable, JSON.Coded {
-        public var source: Langfuse.PricingTierAttributeCondition.Source
-        public var key: String
-        public let `operator`: Langfuse.PricingTierAttributeCondition.Operator
-        public var values: [String]
-
-        public init(source: Langfuse.PricingTierAttributeCondition.Source, key: String, values: [String]) {
-            self.source = source
-            self.key = key
-            self.values = values
-            self.`operator` = .`in`
-        }
-
-        private init(source: Langfuse.PricingTierAttributeCondition.Source, key: String, operator: Langfuse.PricingTierAttributeCondition.Operator, values: [String]) {
-            self.source = source
-            self.key = key
-            self.`operator` = `operator`
-            self.values = values
-        }
+    public enum PricingTierCondition: Hashable, Sendable, JSON.Coded {
+        indirect case pricingTierUsageCondition(Langfuse.PricingTierUsageCondition)
+        indirect case pricingTierAttributeCondition(Langfuse.PricingTierAttributeCondition)
+        case other(JSON)
     }
 }
 
-extension Langfuse.PricingTierAttributeCondition.Source {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "model_parameters": .modelParameters
-            case "metadata": .metadata
-            default: .other(rawValue)
+extension Langfuse.PricingTierCondition {
+    public static var coder: Langfuse.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && json["operator"] == .string("in") { return .pricingTierAttributeCondition(try Langfuse.PricingTierAttributeCondition.coder.parse(json: json)) }
+                if json.isObject && Langfuse.has(json, ["usageDetailPattern", "operator", "value", "caseSensitive"]) {
+                    return .pricingTierUsageCondition(try Langfuse.PricingTierUsageCondition.coder.parse(json: json))
+                }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .pricingTierUsageCondition(let value): try Langfuse.PricingTierUsageCondition.coder.json(value)
+                case .pricingTierAttributeCondition(let value): try Langfuse.PricingTierAttributeCondition.coder.json(value)
+                case .other(let value): value
+                }
             }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .modelParameters: "model_parameters"
-        case .metadata: "metadata"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Langfuse.PricingTierAttributeCondition.Operator {
-    public var description: String { rawValue }
-}
-
-extension Langfuse.PricingTierAttributeCondition {
-    public enum Source: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case modelParameters
-        case metadata
-        case other(String)
-    }
-}
-
-extension Langfuse.PricingTierAttributeCondition {
-    public enum Operator: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case `in`
+        )
     }
 }

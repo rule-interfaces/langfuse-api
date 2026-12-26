@@ -617,6 +617,10 @@
       "number": "number",
       "string": "text"
     },
+    "Langfuse.CreateScoresRequest": {
+      "CreateScoreRequest": "createScoreRequest",
+      "CreateScoreRequest[]": "list"
+    },
     "Langfuse.CreateScoresResponse": {
       "CreateScoreBatchResponse": "createScoreBatchResponse",
       "CreateScoreBatchResults": "createScoreBatchResults"
@@ -1761,6 +1765,7 @@
     "CreateScoreBatchResults": "CreateScoreBatchResults",
     "CreateScoreRequest": "CreateScoreRequest",
     "CreateScoreValue": "CreateScoreValue",
+    "CreateScoresRequest": "CreateScoresRequest",
     "CreateScoresResponse": "CreateScoresResponse",
     "CreateTextPromptRequest": "CreateTextPromptRequest",
     "Creator": "Creator",

@@ -1,30 +1,25 @@
+import Coder_Macros
 public import JSON
+public import JSON_Macros
 
 extension Langfuse {
-    public enum PricingTierConditionInput: Hashable, Sendable, JSON.Coded {
-        indirect case pricingTierUsageConditionInput(Langfuse.PricingTierUsageConditionInput)
-        indirect case pricingTierAttributeCondition(Langfuse.PricingTierAttributeCondition)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PricingTier: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String
+        @Named("isDefault")
+        public var isDefault: Bool
+        public var priority: Int64
+        public var conditions: [Langfuse.PricingTierCondition]
+        public var prices: [String: Double]
 
-extension Langfuse.PricingTierConditionInput {
-    public static var coder: Langfuse.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["operator"] == .string("in") { return .pricingTierAttributeCondition(try Langfuse.PricingTierAttributeCondition.coder.parse(json: json)) }
-                if json.isObject && Langfuse.has(json, ["usageDetailPattern", "operator", "value"]) {
-                    return .pricingTierUsageConditionInput(try Langfuse.PricingTierUsageConditionInput.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .pricingTierUsageConditionInput(let value): try Langfuse.PricingTierUsageConditionInput.coder.json(value)
-                case .pricingTierAttributeCondition(let value): try Langfuse.PricingTierAttributeCondition.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(id: String, name: String, isDefault: Bool, priority: Int64, conditions: [Langfuse.PricingTierCondition], prices: [String: Double]) {
+            self.id = id
+            self.name = name
+            self.isDefault = isDefault
+            self.priority = priority
+            self.conditions = conditions
+            self.prices = prices
+        }
     }
 }

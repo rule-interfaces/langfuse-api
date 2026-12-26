@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GetScoresV3Meta: Hashable, Sendable, JSON.Coded {
-        public var limit: Int64
-        public var cursor: String?
+    public struct ScimFeatureSupport: Hashable, Sendable, JSON.Coded {
+        public var supported: Bool
 
-        public init(limit: Int64, cursor: String? = nil) {
-            self.limit = limit
-            self.cursor = cursor
+        public init(supported: Bool) {
+            self.supported = supported
         }
     }
 }

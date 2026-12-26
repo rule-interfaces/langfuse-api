@@ -7,105 +7,82 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableInvalidDashboardWidget: Hashable, Sendable, JSON.Coded {
-        public let invalid: Langfuse.UnstableInvalidDashboardWidget.Invalid
-        public var view: String
-        @Named("chartType")
-        public var chartType: String
-        public var definition: JSON
-        public var dimensions: JSON
-        public var metrics: JSON
-        public var filters: JSON
-        @Named("chartConfig")
-        public var chartConfig: JSON
+    public struct UnstableTopicMap: Hashable, Sendable, JSON.Coded {
         public var id: String
-        @Named("createdAt")
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var kind: Langfuse.UnstableTopicMap.Kind
+        public var name: String
+        public var filter: [Langfuse.EvaluationRuleReadFilter]
+        @Named("facetIds")
+        public var facetIds: [String]
         @Named("updatedAt")
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var name: String
-        public var description: String
-        public var revision: Int64?
+        public var facets: [Langfuse.UnstableTopicMapFacet]
+        public var enabled: Bool?
+        public var status: String?
+        public var sampling: Double?
+        public var window: Langfuse.UnstableTopicWindow?
+        @Named("lastRefitAt")
+        public var lastRefitAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
-            view: String,
-            chartType: String,
-            definition: JSON,
-            dimensions: JSON,
-            metrics: JSON,
-            filters: JSON,
-            chartConfig: JSON,
             id: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            kind: Langfuse.UnstableTopicMap.Kind,
             name: String,
-            description: String,
-            revision: Int64? = nil
-        ) {
-            self.view = view
-            self.chartType = chartType
-            self.definition = definition
-            self.dimensions = dimensions
-            self.metrics = metrics
-            self.filters = filters
-            self.chartConfig = chartConfig
-            self.id = id
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.name = name
-            self.description = description
-            self.revision = revision
-            self.invalid = .`true`
-        }
-
-        private init(
-            invalid: Langfuse.UnstableInvalidDashboardWidget.Invalid,
-            view: String,
-            chartType: String,
-            definition: JSON,
-            dimensions: JSON,
-            metrics: JSON,
-            filters: JSON,
-            chartConfig: JSON,
-            id: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            filter: [Langfuse.EvaluationRuleReadFilter],
+            facetIds: [String],
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            name: String,
-            description: String,
-            revision: Int64?
+            facets: [Langfuse.UnstableTopicMapFacet],
+            enabled: Bool? = nil,
+            status: String? = nil,
+            sampling: Double? = nil,
+            window: Langfuse.UnstableTopicWindow? = nil,
+            lastRefitAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
-            self.invalid = invalid
-            self.view = view
-            self.chartType = chartType
-            self.definition = definition
-            self.dimensions = dimensions
-            self.metrics = metrics
-            self.filters = filters
-            self.chartConfig = chartConfig
             self.id = id
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
+            self.kind = kind
             self.name = name
-            self.description = description
-            self.revision = revision
+            self.filter = filter
+            self.facetIds = facetIds
+            self.updatedAt = updatedAt
+            self.facets = facets
+            self.enabled = enabled
+            self.status = status
+            self.sampling = sampling
+            self.window = window
+            self.lastRefitAt = lastRefitAt
+            self.createdAt = createdAt
         }
     }
 }
 
-extension Langfuse.UnstableInvalidDashboardWidget.Invalid {
-    public static var coder: Langfuse.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
-                return .`true`
-            },
-            write: { (_: Self) throws(JSON.Error) in .bool(true) }
-        )
+extension Langfuse.UnstableTopicMap.Kind {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "live": .live
+            case "snapshot": .snapshot
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .live: "live"
+        case .snapshot: "snapshot"
+        case .other(let value): value
+        }
     }
 }
 
-extension Langfuse.UnstableInvalidDashboardWidget {
-    public enum Invalid: Hashable, Sendable, JSON.Coded {
-        case `true`
+extension Langfuse.UnstableTopicMap {
+    public enum Kind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case live
+        case snapshot
+        case other(String)
     }
 }

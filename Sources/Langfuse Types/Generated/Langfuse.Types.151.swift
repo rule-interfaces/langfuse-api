@@ -4,14 +4,20 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct FilterConfig: Hashable, Sendable, JSON.Coded {
-        public var supported: Bool
-        @Named("maxResults")
-        public var maxResults: Int64
+    public struct AuthenticationScheme: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var description: String
+        @Named("specUri")
+        public var specUri: String
+        public var type: String
+        public var primary: Bool
 
-        public init(supported: Bool, maxResults: Int64) {
-            self.supported = supported
-            self.maxResults = maxResults
+        public init(name: String, description: String, specUri: String, type: String, primary: Bool) {
+            self.name = name
+            self.description = description
+            self.specUri = specUri
+            self.type = type
+            self.primary = primary
         }
     }
 }

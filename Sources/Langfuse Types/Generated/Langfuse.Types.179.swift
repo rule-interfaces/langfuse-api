@@ -1,21 +1,20 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableTopicMapPreviewTrace: Hashable, Sendable, JSON.Coded {
-        @Named("traceId")
-        public var traceId: String
-        @Named("startTime")
-        public var startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public struct UnstableTopicMapPreviewCoverage: Hashable, Sendable, JSON.Coded {
+        @Named("summarizedCount")
+        public var summarizedCount: Int64
+        @Named("facetId")
+        public var facetId: String
+        public var version: Int64
 
-        public init(traceId: String, startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.traceId = traceId
-            self.startTime = startTime
+        public init(summarizedCount: Int64, facetId: String, version: Int64) {
+            self.summarizedCount = summarizedCount
+            self.facetId = facetId
+            self.version = version
         }
     }
 }

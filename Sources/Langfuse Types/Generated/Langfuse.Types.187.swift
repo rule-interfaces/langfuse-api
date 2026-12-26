@@ -4,52 +4,40 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableTopic: Hashable, Sendable, JSON.Coded {
-        @Named("stableId")
-        public var stableId: String
-        @Named("versionId")
-        public var versionId: String
-        public var name: String
-        public var description: String
+    public struct UnstableTopicFacetCounts: Hashable, Sendable, JSON.Coded {
         public var facet: Langfuse.UnstableTopicFacetRef
         @Named("mapId")
         public var mapId: String
         @Named("mapKind")
-        public var mapKind: Langfuse.UnstableTopic.MapKind
+        public var mapKind: Langfuse.UnstableTopicFacetCounts.MapKind
         @Named("mapName")
         public var mapName: String
+        public var window: Langfuse.UnstableTopicWindow
+        public var counts: Langfuse.UnstableTopicStatusCounts
         @Named("clusteringRunId")
-        public var clusteringRunId: String
-        @Named("traceCount")
-        public var traceCount: Int64
+        public var clusteringRunId: String?
 
         public init(
-            stableId: String,
-            versionId: String,
-            name: String,
-            description: String,
             facet: Langfuse.UnstableTopicFacetRef,
             mapId: String,
-            mapKind: Langfuse.UnstableTopic.MapKind,
+            mapKind: Langfuse.UnstableTopicFacetCounts.MapKind,
             mapName: String,
-            clusteringRunId: String,
-            traceCount: Int64
+            window: Langfuse.UnstableTopicWindow,
+            counts: Langfuse.UnstableTopicStatusCounts,
+            clusteringRunId: String? = nil
         ) {
-            self.stableId = stableId
-            self.versionId = versionId
-            self.name = name
-            self.description = description
             self.facet = facet
             self.mapId = mapId
             self.mapKind = mapKind
             self.mapName = mapName
+            self.window = window
+            self.counts = counts
             self.clusteringRunId = clusteringRunId
-            self.traceCount = traceCount
         }
     }
 }
 
-extension Langfuse.UnstableTopic.MapKind {
+extension Langfuse.UnstableTopicFacetCounts.MapKind {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -70,7 +58,7 @@ extension Langfuse.UnstableTopic.MapKind {
     }
 }
 
-extension Langfuse.UnstableTopic {
+extension Langfuse.UnstableTopicFacetCounts {
     public enum MapKind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case live
         case snapshot

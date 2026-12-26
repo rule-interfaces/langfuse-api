@@ -1,146 +1,101 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
-    public enum UnstableCreateTopicMapRequest: Hashable, Sendable, JSON.Coded {
-        indirect case unstableCreateLiveTopicMapRequest(Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest)
-        indirect case unstableCreateSnapshotTopicMapRequest(Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest)
-        case other(JSON)
-    }
-}
-
-extension Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest.Kind {
-    public var description: String { rawValue }
-}
-
-extension Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest {
-    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case live
-    }
-}
-
-extension Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest.Kind {
-    public var description: String { rawValue }
-}
-
-extension Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest {
-    public enum Kind: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
-        case snapshot
-    }
-}
-
-extension Langfuse.UnstableCreateTopicMapRequest {
-    public static var coder: Langfuse.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["kind"] == .string("live") {
-                    return .unstableCreateLiveTopicMapRequest(try Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest.coder.parse(json: json))
-                }
-                if json.isObject && json["kind"] == .string("snapshot") {
-                    return .unstableCreateSnapshotTopicMapRequest(try Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest.coder.parse(json: json))
-                }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .unstableCreateLiveTopicMapRequest(let value): try Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest.coder.json(value)
-                case .unstableCreateSnapshotTopicMapRequest(let value): try Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Langfuse.UnstableCreateTopicMapRequest {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableCreateLiveTopicMapRequest: Hashable, Sendable, JSON.Coded {
-        public let kind: Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest.Kind
-        @Named("requestId")
-        public var requestId: String
+    public struct UnstableTopicMapDetail: Hashable, Sendable, JSON.Coded {
+        public var url: String
+        public var revision: String
+        @Named("automaticProcessing")
+        public var automaticProcessing: Bool
+        public var refresh: Langfuse.UnstableTopicMapRefresh
+        public var id: String
+        public var kind: Langfuse.UnstableTopicMapDetail.Kind
         public var name: String
-        public var filter: [Langfuse.EvaluationRuleFilter]
-        public var sampling: Double
-        public var enabled: Bool
+        public var filter: [Langfuse.EvaluationRuleReadFilter]
         @Named("facetIds")
         public var facetIds: [String]
+        @Named("updatedAt")
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var facets: [Langfuse.UnstableTopicMapFacet]
+        public var enabled: Bool?
+        public var status: String?
+        public var sampling: Double?
+        public var window: Langfuse.UnstableTopicWindow?
+        @Named("lastRefitAt")
+        public var lastRefitAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
-        public init(requestId: String, name: String, filter: [Langfuse.EvaluationRuleFilter], sampling: Double, enabled: Bool, facetIds: [String]) {
-            self.requestId = requestId
-            self.name = name
-            self.filter = filter
-            self.sampling = sampling
-            self.enabled = enabled
-            self.facetIds = facetIds
-            self.kind = .live
-        }
-
-        private init(
-            kind: Langfuse.UnstableCreateTopicMapRequest.UnstableCreateLiveTopicMapRequest.Kind,
-            requestId: String,
+        public init(
+            url: String,
+            revision: String,
+            automaticProcessing: Bool,
+            refresh: Langfuse.UnstableTopicMapRefresh,
+            id: String,
+            kind: Langfuse.UnstableTopicMapDetail.Kind,
             name: String,
-            filter: [Langfuse.EvaluationRuleFilter],
-            sampling: Double,
-            enabled: Bool,
-            facetIds: [String]
+            filter: [Langfuse.EvaluationRuleReadFilter],
+            facetIds: [String],
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            facets: [Langfuse.UnstableTopicMapFacet],
+            enabled: Bool? = nil,
+            status: String? = nil,
+            sampling: Double? = nil,
+            window: Langfuse.UnstableTopicWindow? = nil,
+            lastRefitAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
+            self.url = url
+            self.revision = revision
+            self.automaticProcessing = automaticProcessing
+            self.refresh = refresh
+            self.id = id
             self.kind = kind
-            self.requestId = requestId
             self.name = name
             self.filter = filter
-            self.sampling = sampling
-            self.enabled = enabled
             self.facetIds = facetIds
+            self.updatedAt = updatedAt
+            self.facets = facets
+            self.enabled = enabled
+            self.status = status
+            self.sampling = sampling
+            self.window = window
+            self.lastRefitAt = lastRefitAt
+            self.createdAt = createdAt
         }
     }
 }
 
-extension Langfuse.UnstableCreateTopicMapRequest {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableCreateSnapshotTopicMapRequest: Hashable, Sendable, JSON.Coded {
-        public let kind: Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest.Kind
-        @Named("requestId")
-        public var requestId: String
-        public var name: String
-        public var filter: [Langfuse.EvaluationRuleFilter]
-        public var window: Langfuse.UnstableTopicWindow
-        public var facets: [Langfuse.UnstableTopicFacetVersion]
-        public var summarize: Langfuse.UnstableTopicSnapshotSummarize?
+extension Langfuse.UnstableTopicMapDetail.Kind {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "live": .live
+            case "snapshot": .snapshot
+            default: .other(rawValue)
+            }
+    }
 
-        public init(
-            requestId: String,
-            name: String,
-            filter: [Langfuse.EvaluationRuleFilter],
-            window: Langfuse.UnstableTopicWindow,
-            facets: [Langfuse.UnstableTopicFacetVersion],
-            summarize: Langfuse.UnstableTopicSnapshotSummarize? = nil
-        ) {
-            self.requestId = requestId
-            self.name = name
-            self.filter = filter
-            self.window = window
-            self.facets = facets
-            self.summarize = summarize
-            self.kind = .snapshot
-        }
+    public var rawValue: String { description }
 
-        private init(
-            kind: Langfuse.UnstableCreateTopicMapRequest.UnstableCreateSnapshotTopicMapRequest.Kind,
-            requestId: String,
-            name: String,
-            filter: [Langfuse.EvaluationRuleFilter],
-            window: Langfuse.UnstableTopicWindow,
-            facets: [Langfuse.UnstableTopicFacetVersion],
-            summarize: Langfuse.UnstableTopicSnapshotSummarize?
-        ) {
-            self.kind = kind
-            self.requestId = requestId
-            self.name = name
-            self.filter = filter
-            self.window = window
-            self.facets = facets
-            self.summarize = summarize
+    public var description: String {
+        switch self {
+        case .live: "live"
+        case .snapshot: "snapshot"
+        case .other(let value): value
         }
+    }
+}
+
+extension Langfuse.UnstableTopicMapDetail {
+    public enum Kind: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case live
+        case snapshot
+        case other(String)
     }
 }

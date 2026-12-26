@@ -1,48 +1,54 @@
-public import Coder
 import Coder_Macros
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OrganizationApiKey: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        @Named("createdAt")
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        @Named("publicKey")
-        public var publicKey: String
-        @Named("displaySecretKey")
-        public var displaySecretKey: String
-        @Named("expiresAt")
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        @Named("lastUsedAt")
-        public var lastUsedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var name: String?
-        public var note: String?
-        public var role: String?
+    public struct DatasetItemMediaReference: Hashable, Sendable, JSON.Coded {
+        public var field: Langfuse.DatasetItemMediaReference.Field
+        @Named("referenceString")
+        public var referenceString: String
+        @Named("jsonPath")
+        public var jsonPath: String
+        public var media: Langfuse.DatasetItemMediaReferenceMedia
 
-        public init(
-            id: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            publicKey: String,
-            displaySecretKey: String,
-            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            lastUsedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            name: String? = nil,
-            note: String? = nil,
-            role: String? = nil
-        ) {
-            self.id = id
-            self.createdAt = createdAt
-            self.publicKey = publicKey
-            self.displaySecretKey = displaySecretKey
-            self.expiresAt = expiresAt
-            self.lastUsedAt = lastUsedAt
-            self.name = name
-            self.note = note
-            self.role = role
+        public init(field: Langfuse.DatasetItemMediaReference.Field, referenceString: String, jsonPath: String, media: Langfuse.DatasetItemMediaReferenceMedia) {
+            self.field = field
+            self.referenceString = referenceString
+            self.jsonPath = jsonPath
+            self.media = media
         }
+    }
+}
+
+extension Langfuse.DatasetItemMediaReference.Field {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "input": .input
+            case "expectedOutput": .expectedOutput
+            case "metadata": .metadata
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .input: "input"
+        case .expectedOutput: "expectedOutput"
+        case .metadata: "metadata"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Langfuse.DatasetItemMediaReference {
+    public enum Field: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case input
+        case expectedOutput
+        case metadata
+        case other(String)
     }
 }

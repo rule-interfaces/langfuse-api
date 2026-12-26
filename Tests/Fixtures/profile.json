@@ -42,6 +42,18 @@
     "utilsMetaResponse": "PageMeta"
   },
   "corrections": {
+    "components": {
+      "schemas": {
+        "CreateScoresRequest": {
+          "type": null,
+          "items": null,
+          "oneOf": [
+            {"$ref": "#/components/schemas/CreateScoreRequest"},
+            {"type": "array", "items": {"$ref": "#/components/schemas/CreateScoreRequest"}}
+          ]
+        }
+      }
+    },
     "paths": {
       "/api/public/annotation-queues": {
         "get": {

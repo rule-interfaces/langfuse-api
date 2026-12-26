@@ -4,17 +4,27 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableTopicMapPreviewCoverage: Hashable, Sendable, JSON.Coded {
-        @Named("summarizedCount")
-        public var summarizedCount: Int64
-        @Named("facetId")
-        public var facetId: String
+    public struct UnstableTopicFacet: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String
+        public var description: String
+        @Named("isBuiltIn")
+        public var isBuiltIn: Bool
+        public var active: Bool
+        @Named("liveMapIds")
+        public var liveMapIds: [String]
         public var version: Int64
+        public var prompt: String
 
-        public init(summarizedCount: Int64, facetId: String, version: Int64) {
-            self.summarizedCount = summarizedCount
-            self.facetId = facetId
+        public init(id: String, name: String, description: String, isBuiltIn: Bool, active: Bool, liveMapIds: [String], version: Int64, prompt: String) {
+            self.id = id
+            self.name = name
+            self.description = description
+            self.isBuiltIn = isBuiltIn
+            self.active = active
+            self.liveMapIds = liveMapIds
             self.version = version
+            self.prompt = prompt
         }
     }
 }

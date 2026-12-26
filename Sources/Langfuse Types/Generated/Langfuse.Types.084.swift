@@ -3,49 +3,45 @@ public import JSON
 public import JSON_Macros
 
 extension Langfuse {
-    public enum UnstableCreateDashboardPlacementRequest: Hashable, Sendable, JSON.Coded {
-        indirect case unstableCreateWidgetPlacement(Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement)
-        indirect case unstableCreatePresetPlacement(Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement)
+    public enum UnstableDashboardPlacement: Hashable, Sendable, JSON.Coded {
+        indirect case unstableWidgetPlacement(Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement)
+        indirect case unstablePresetPlacement(Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement)
         case other(JSON)
     }
 }
 
-extension Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement.TypeValue {
+extension Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement {
+extension Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case widget
     }
 }
 
-extension Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement.TypeValue {
+extension Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement.TypeValue {
     public var description: String { rawValue }
 }
 
-extension Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement {
+extension Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement {
     public enum TypeValue: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
         case preset
     }
 }
 
-extension Langfuse.UnstableCreateDashboardPlacementRequest {
+extension Langfuse.UnstableDashboardPlacement {
     public static var coder: Langfuse.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["type"] == .string("widget") {
-                    return .unstableCreateWidgetPlacement(try Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement.coder.parse(json: json))
-                }
-                if json.isObject && json["type"] == .string("preset") {
-                    return .unstableCreatePresetPlacement(try Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement.coder.parse(json: json))
-                }
+                if json.isObject && json["type"] == .string("widget") { return .unstableWidgetPlacement(try Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement.coder.parse(json: json)) }
+                if json.isObject && json["type"] == .string("preset") { return .unstablePresetPlacement(try Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .unstableCreateWidgetPlacement(let value): try Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement.coder.json(value)
-                case .unstableCreatePresetPlacement(let value): try Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement.coder.json(value)
+                case .unstableWidgetPlacement(let value): try Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement.coder.json(value)
+                case .unstablePresetPlacement(let value): try Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement.coder.json(value)
                 case .other(let value): value
                 }
             }
@@ -53,21 +49,21 @@ extension Langfuse.UnstableCreateDashboardPlacementRequest {
     }
 }
 
-extension Langfuse.UnstableCreateDashboardPlacementRequest {
+extension Langfuse.UnstableDashboardPlacement {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableCreateWidgetPlacement: Hashable, Sendable, JSON.Coded {
-        public let type: Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement.TypeValue
+    public struct UnstableWidgetPlacement: Hashable, Sendable, JSON.Coded {
+        public let type: Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement.TypeValue
+        public var id: String
         @Named("widgetId")
         public var widgetId: String
-        public var id: String?
-        public var x: Int64?
-        public var y: Int64?
-        public var width: Int64?
-        public var height: Int64?
+        public var x: Int64
+        public var y: Int64
+        public var width: Int64
+        public var height: Int64
 
-        public init(widgetId: String, id: String? = nil, x: Int64? = nil, y: Int64? = nil, width: Int64? = nil, height: Int64? = nil) {
-            self.widgetId = widgetId
+        public init(id: String, widgetId: String, x: Int64, y: Int64, width: Int64, height: Int64) {
             self.id = id
+            self.widgetId = widgetId
             self.x = x
             self.y = y
             self.width = width
@@ -75,18 +71,10 @@ extension Langfuse.UnstableCreateDashboardPlacementRequest {
             self.type = .widget
         }
 
-        private init(
-            type: Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreateWidgetPlacement.TypeValue,
-            widgetId: String,
-            id: String?,
-            x: Int64?,
-            y: Int64?,
-            width: Int64?,
-            height: Int64?
-        ) {
+        private init(type: Langfuse.UnstableDashboardPlacement.UnstableWidgetPlacement.TypeValue, id: String, widgetId: String, x: Int64, y: Int64, width: Int64, height: Int64) {
             self.type = type
-            self.widgetId = widgetId
             self.id = id
+            self.widgetId = widgetId
             self.x = x
             self.y = y
             self.width = width
@@ -95,21 +83,21 @@ extension Langfuse.UnstableCreateDashboardPlacementRequest {
     }
 }
 
-extension Langfuse.UnstableCreateDashboardPlacementRequest {
+extension Langfuse.UnstableDashboardPlacement {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableCreatePresetPlacement: Hashable, Sendable, JSON.Coded {
-        public let type: Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement.TypeValue
+    public struct UnstablePresetPlacement: Hashable, Sendable, JSON.Coded {
+        public let type: Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement.TypeValue
+        public var id: String
         @Named("presetId")
         public var presetId: String
-        public var id: String?
-        public var x: Int64?
-        public var y: Int64?
-        public var width: Int64?
-        public var height: Int64?
+        public var x: Int64
+        public var y: Int64
+        public var width: Int64
+        public var height: Int64
 
-        public init(presetId: String, id: String? = nil, x: Int64? = nil, y: Int64? = nil, width: Int64? = nil, height: Int64? = nil) {
-            self.presetId = presetId
+        public init(id: String, presetId: String, x: Int64, y: Int64, width: Int64, height: Int64) {
             self.id = id
+            self.presetId = presetId
             self.x = x
             self.y = y
             self.width = width
@@ -117,18 +105,10 @@ extension Langfuse.UnstableCreateDashboardPlacementRequest {
             self.type = .preset
         }
 
-        private init(
-            type: Langfuse.UnstableCreateDashboardPlacementRequest.UnstableCreatePresetPlacement.TypeValue,
-            presetId: String,
-            id: String?,
-            x: Int64?,
-            y: Int64?,
-            width: Int64?,
-            height: Int64?
-        ) {
+        private init(type: Langfuse.UnstableDashboardPlacement.UnstablePresetPlacement.TypeValue, id: String, presetId: String, x: Int64, y: Int64, width: Int64, height: Int64) {
             self.type = type
-            self.presetId = presetId
             self.id = id
+            self.presetId = presetId
             self.x = x
             self.y = y
             self.width = width

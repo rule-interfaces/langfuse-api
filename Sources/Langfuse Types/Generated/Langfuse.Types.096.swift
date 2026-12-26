@@ -1,18 +1,17 @@
-public import Coder
-public import IETF_RFC_3339
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableTopicWindow: Hashable, Sendable, JSON.Coded {
-        public var from: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var to: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public struct UnstableTopicFacetVersion: Hashable, Sendable, JSON.Coded {
+        @Named("facetId")
+        public var facetId: String
+        public var version: Int64
 
-        public init(from: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, to: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>) {
-            self.from = from
-            self.to = to
+        public init(facetId: String, version: Int64) {
+            self.facetId = facetId
+            self.version = version
         }
     }
 }

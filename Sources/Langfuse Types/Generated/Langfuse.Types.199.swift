@@ -1,25 +1,34 @@
 public import JSON
 
 extension Langfuse {
-    public enum PromptVariableMapping: Hashable, Sendable, JSON.Coded {
-        indirect case promptVariableMappingRead(Langfuse.PromptVariableMappingRead)
-        indirect case legacyPromptVariableMapping(Langfuse.LegacyPromptVariableMapping)
+    public enum DecisionModelEntry: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case object(JSON)
+        indirect case list([JSON])
+        indirect case number(Double)
+        indirect case flag(Bool)
         case other(JSON)
     }
 }
 
-extension Langfuse.PromptVariableMapping {
+extension Langfuse.DecisionModelEntry {
     public static var coder: Langfuse.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && json["mappingType"] == .string("legacy") { return .legacyPromptVariableMapping(try Langfuse.LegacyPromptVariableMapping.coder.parse(json: json)) }
-                if json.isObject && Langfuse.has(json, ["variable"]) { return .promptVariableMappingRead(try Langfuse.PromptVariableMappingRead.coder.parse(json: json)) }
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isObject { return .object(try JSON.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                if json.isBool { return .flag(try Bool.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
                 switch value {
-                case .promptVariableMappingRead(let value): try Langfuse.PromptVariableMappingRead.coder.json(value)
-                case .legacyPromptVariableMapping(let value): try Langfuse.LegacyPromptVariableMapping.coder.json(value)
+                case .text(let value): try String.coder.json(value)
+                case .object(let value): try JSON.coder.json(value)
+                case .list(let value): try JSON.Array(JSON.coder).json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .flag(let value): try Bool.coder.json(value)
                 case .other(let value): value
                 }
             }

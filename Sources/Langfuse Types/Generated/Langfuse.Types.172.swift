@@ -1,115 +1,111 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableDashboardWidgetChartConfig: Hashable, Sendable, JSON.Coded {
-        public var type: Langfuse.UnstableDashboardWidgetChartConfig.TypeValue
-        public var rowLimit: Int64?
-        public var showValueLabels: Bool?
-        public var bins: Int64?
-        @Named("defaultSort")
-        public var defaultSort: Langfuse.UnstableDashboardWidgetDefaultSort?
-        public var thresholds: [Langfuse.UnstableDashboardWidgetChartThreshold]?
-        @Named("yScale")
-        public var yScale: Langfuse.UnstableDashboardWidgetChartConfig.YScale?
+    public struct UnstableInvalidDashboardWidget: Hashable, Sendable, JSON.Coded {
+        public let invalid: Langfuse.UnstableInvalidDashboardWidget.Invalid
+        public var view: String
+        @Named("chartType")
+        public var chartType: String
+        public var definition: JSON
+        public var dimensions: JSON
+        public var metrics: JSON
+        public var filters: JSON
+        @Named("chartConfig")
+        public var chartConfig: JSON
+        public var id: String
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("updatedAt")
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var name: String
+        public var description: String
+        public var revision: Int64?
 
         public init(
-            type: Langfuse.UnstableDashboardWidgetChartConfig.TypeValue,
-            rowLimit: Int64? = nil,
-            showValueLabels: Bool? = nil,
-            bins: Int64? = nil,
-            defaultSort: Langfuse.UnstableDashboardWidgetDefaultSort? = nil,
-            thresholds: [Langfuse.UnstableDashboardWidgetChartThreshold]? = nil,
-            yScale: Langfuse.UnstableDashboardWidgetChartConfig.YScale? = nil
+            view: String,
+            chartType: String,
+            definition: JSON,
+            dimensions: JSON,
+            metrics: JSON,
+            filters: JSON,
+            chartConfig: JSON,
+            id: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            name: String,
+            description: String,
+            revision: Int64? = nil
         ) {
-            self.type = type
-            self.rowLimit = rowLimit
-            self.showValueLabels = showValueLabels
-            self.bins = bins
-            self.defaultSort = defaultSort
-            self.thresholds = thresholds
-            self.yScale = yScale
+            self.view = view
+            self.chartType = chartType
+            self.definition = definition
+            self.dimensions = dimensions
+            self.metrics = metrics
+            self.filters = filters
+            self.chartConfig = chartConfig
+            self.id = id
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.name = name
+            self.description = description
+            self.revision = revision
+            self.invalid = .`true`
+        }
+
+        private init(
+            invalid: Langfuse.UnstableInvalidDashboardWidget.Invalid,
+            view: String,
+            chartType: String,
+            definition: JSON,
+            dimensions: JSON,
+            metrics: JSON,
+            filters: JSON,
+            chartConfig: JSON,
+            id: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            name: String,
+            description: String,
+            revision: Int64?
+        ) {
+            self.invalid = invalid
+            self.view = view
+            self.chartType = chartType
+            self.definition = definition
+            self.dimensions = dimensions
+            self.metrics = metrics
+            self.filters = filters
+            self.chartConfig = chartConfig
+            self.id = id
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.name = name
+            self.description = description
+            self.revision = revision
         }
     }
 }
 
-extension Langfuse.UnstableDashboardWidgetChartConfig.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "LINE_TIME_SERIES": .lineTimeSeries
-            case "AREA_TIME_SERIES": .areaTimeSeries
-            case "BAR_TIME_SERIES": .barTimeSeries
-            case "HORIZONTAL_BAR": .horizontalBar
-            case "VERTICAL_BAR": .verticalBar
-            case "PIE": .pie
-            case "NUMBER": .number
-            case "HISTOGRAM": .histogram
-            case "PIVOT_TABLE": .pivotTable
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .lineTimeSeries: "LINE_TIME_SERIES"
-        case .areaTimeSeries: "AREA_TIME_SERIES"
-        case .barTimeSeries: "BAR_TIME_SERIES"
-        case .horizontalBar: "HORIZONTAL_BAR"
-        case .verticalBar: "VERTICAL_BAR"
-        case .pie: "PIE"
-        case .number: "NUMBER"
-        case .histogram: "HISTOGRAM"
-        case .pivotTable: "PIVOT_TABLE"
-        case .other(let value): value
-        }
+extension Langfuse.UnstableInvalidDashboardWidget.Invalid {
+    public static var coder: Langfuse.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
+                return .`true`
+            },
+            write: { (_: Self) throws(JSON.Error) in .bool(true) }
+        )
     }
 }
 
-extension Langfuse.UnstableDashboardWidgetChartConfig.YScale {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "linear": .linear
-            case "log": .log
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .linear: "linear"
-        case .log: "log"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Langfuse.UnstableDashboardWidgetChartConfig {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case lineTimeSeries
-        case areaTimeSeries
-        case barTimeSeries
-        case horizontalBar
-        case verticalBar
-        case pie
-        case number
-        case histogram
-        case pivotTable
-        case other(String)
-    }
-}
-
-extension Langfuse.UnstableDashboardWidgetChartConfig {
-    public enum YScale: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case linear
-        case log
-        case other(String)
+extension Langfuse.UnstableInvalidDashboardWidget {
+    public enum Invalid: Hashable, Sendable, JSON.Coded {
+        case `true`
     }
 }

@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ModelPrice: Hashable, Sendable, JSON.Coded {
-        public var price: Double
+    public struct OtelResource: Hashable, Sendable, JSON.Coded {
+        public var attributes: [Langfuse.OtelAttribute]?
 
-        public init(price: Double) {
-            self.price = price
+        public init(attributes: [Langfuse.OtelAttribute]? = nil) {
+            self.attributes = attributes
         }
     }
 }

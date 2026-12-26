@@ -3,13 +3,13 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PlaceholderMessage: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var type: String?
+    public struct OtelAttribute: Hashable, Sendable, JSON.Coded {
+        public var key: String?
+        public var value: Langfuse.OtelAttributeValue?
 
-        public init(name: String, type: String? = nil) {
-            self.name = name
-            self.type = type
+        public init(key: String? = nil, value: Langfuse.OtelAttributeValue? = nil) {
+            self.key = key
+            self.value = value
         }
     }
 }

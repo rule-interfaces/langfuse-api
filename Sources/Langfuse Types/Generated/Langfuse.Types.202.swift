@@ -3,11 +3,13 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DecisionModelScoreCriterion: Hashable, Sendable, JSON.Coded {
-        public var description: Langfuse.DecisionModelEntry
+    public struct DecisionModelBooleanCriteria: Hashable, Sendable, JSON.Coded {
+        public var `true`: Langfuse.DecisionModelBooleanCriterion?
+        public var `false`: Langfuse.DecisionModelBooleanCriterion?
 
-        public init(description: Langfuse.DecisionModelEntry) {
-            self.description = description
+        public init(true: Langfuse.DecisionModelBooleanCriterion? = nil, false: Langfuse.DecisionModelBooleanCriterion? = nil) {
+            self.`true` = `true`
+            self.`false` = `false`
         }
     }
 }

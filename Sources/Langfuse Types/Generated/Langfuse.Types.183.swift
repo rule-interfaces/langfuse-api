@@ -1,23 +1,32 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableTopicFacetClusteringInput: Hashable, Sendable, JSON.Coded {
-        public var mode: Langfuse.UnstableTopicFacetClusteringInput.Mode?
+    public struct UnstableTopicFacetDisplayInput: Hashable, Sendable, JSON.Coded {
+        @Named("hiddenLabels")
+        public var hiddenLabels: [String]?
+        @Named("labelColors")
+        public var labelColors: [String: Langfuse.UnstableTopicFacetDisplayInput.LabelColors]?
 
-        public init(mode: Langfuse.UnstableTopicFacetClusteringInput.Mode? = nil) {
-            self.mode = mode
+        public init(hiddenLabels: [String]? = nil, labelColors: [String: Langfuse.UnstableTopicFacetDisplayInput.LabelColors]? = nil) {
+            self.hiddenLabels = hiddenLabels
+            self.labelColors = labelColors
         }
     }
 }
 
-extension Langfuse.UnstableTopicFacetClusteringInput.Mode {
+extension Langfuse.UnstableTopicFacetDisplayInput.LabelColors {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "global": .global
-            case "per_label": .perLabel
+            case "violet": .violet
+            case "blue": .blue
+            case "amber": .amber
+            case "pink": .pink
+            case "green": .green
+            case "teal": .teal
             default: .other(rawValue)
             }
     }
@@ -26,17 +35,25 @@ extension Langfuse.UnstableTopicFacetClusteringInput.Mode {
 
     public var description: String {
         switch self {
-        case .global: "global"
-        case .perLabel: "per_label"
+        case .violet: "violet"
+        case .blue: "blue"
+        case .amber: "amber"
+        case .pink: "pink"
+        case .green: "green"
+        case .teal: "teal"
         case .other(let value): value
         }
     }
 }
 
-extension Langfuse.UnstableTopicFacetClusteringInput {
-    public enum Mode: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case global
-        case perLabel
+extension Langfuse.UnstableTopicFacetDisplayInput {
+    public enum LabelColors: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case violet
+        case blue
+        case amber
+        case pink
+        case green
+        case teal
         case other(String)
     }
 }

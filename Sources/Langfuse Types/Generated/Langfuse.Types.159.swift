@@ -1,28 +1,17 @@
 public import JSON
+public import JSON_Macros
 
 extension Langfuse {
-    public enum CreateScoreValue: Hashable, Sendable, JSON.Coded {
-        indirect case number(Double)
-        indirect case text(String)
-        case other(JSON)
-    }
-}
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CreateScoreBatchResults: Hashable, Sendable, JSON.Coded {
+        public var accepted: Int64
+        public var rejected: Int64
+        public var errors: [Langfuse.CreateScoreBatchError]
 
-extension Langfuse.CreateScoreValue {
-    public static var coder: Langfuse.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .number(let value): try Double.coder.json(value)
-                case .text(let value): try String.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
+        public init(accepted: Int64, rejected: Int64, errors: [Langfuse.CreateScoreBatchError]) {
+            self.accepted = accepted
+            self.rejected = rejected
+            self.errors = errors
+        }
     }
 }

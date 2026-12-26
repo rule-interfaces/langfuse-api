@@ -4,18 +4,19 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScimGroupMember: Hashable, Sendable, JSON.Coded {
-        public var value: String
-        @Named("$ref")
-        public var ref: String
-        public var type: String
-        public var display: String?
+    public struct GroupMeta: Hashable, Sendable, JSON.Coded {
+        @Named("resourceType")
+        public var resourceType: String
+        public var created: String
+        @Named("lastModified")
+        public var lastModified: String
+        public var location: String
 
-        public init(value: String, ref: String, type: String, display: String? = nil) {
-            self.value = value
-            self.ref = ref
-            self.type = type
-            self.display = display
+        public init(resourceType: String, created: String, lastModified: String, location: String) {
+            self.resourceType = resourceType
+            self.created = created
+            self.lastModified = lastModified
+            self.location = location
         }
     }
 }

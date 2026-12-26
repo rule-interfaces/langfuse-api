@@ -3,13 +3,11 @@ public import JSON_Macros
 
 extension Langfuse {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UnstableDashboardWidgetList: Hashable, Sendable, JSON.Coded {
-        public var data: [Langfuse.UnstableDashboardWidgetRead]
-        public var meta: Langfuse.PageMeta
+    public struct UnstableDashboardWidgetDimension: Hashable, Sendable, JSON.Coded {
+        public var field: String
 
-        public init(data: [Langfuse.UnstableDashboardWidgetRead], meta: Langfuse.PageMeta) {
-            self.data = data
-            self.meta = meta
+        public init(field: String) {
+            self.field = field
         }
     }
 }
