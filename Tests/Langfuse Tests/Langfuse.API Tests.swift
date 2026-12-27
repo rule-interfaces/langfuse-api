@@ -86,4 +86,11 @@ extension `Langfuse.API Tests` {
 
         #expect(try Langfuse.Failure.refusal.parse(&response) == failure)
     }
+
+    @Test
+    func `a public and a secret key from text are those written as literals`() {
+        let text = "lf"
+        #expect(Langfuse.Key.Public(text) == "lf")
+        #expect(Langfuse.Key.Secret(text) == "lf")
+    }
 }
