@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/langfuse/langfuse/main/web/public/generated/api/openapi.yml",
+    "file": "Tests/Fixtures/openapi.yml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/langfuse/langfuse/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

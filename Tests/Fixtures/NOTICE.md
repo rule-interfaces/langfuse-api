@@ -1,12 +1,11 @@
 # Notice
 
 `openapi.yml` in this folder is Langfuse's description of its public API, copied from
-https://github.com/langfuse/langfuse at commit `0e8f55aa941ed37eeb4a82f0b1ab8b4981fda6a5` (committed 23 December 2026),
-where it is `web/public/generated/api/openapi.yml`. It was copied on 26 December 2026; it was then still the newest
-version there. It is licensed under the MIT License; `LICENSE` is that repository's licence file, unchanged. The file
-stands outside the `ee` directories that the licence excepts.
+https://github.com/langfuse/langfuse, where it is `web/public/generated/api/openapi.yml` on `main`. It is licensed under
+the MIT License; `LICENSE` is that repository's licence file, unchanged. The file stands outside the `ee` directories
+that the licence excepts.
 
-The file was not changed: it is byte-identical to the one at that commit.
+The weekly update (`.github/workflows/update.yml`) copies it again, from the address in `source.json`, so the history of the file says when its copy was made; the update stops when the licence text changes. The file is not changed by us.
 
 ## Corrections
 
