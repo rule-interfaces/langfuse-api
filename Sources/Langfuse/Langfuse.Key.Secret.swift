@@ -1,7 +1,7 @@
 public import Langfuse_Types
 
 extension Langfuse.Key {
-    @frozen public struct Secret: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Secret: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {

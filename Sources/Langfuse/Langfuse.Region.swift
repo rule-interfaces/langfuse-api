@@ -1,7 +1,7 @@
 public import Langfuse_Types
 
 extension Langfuse {
-    @frozen public enum Region: Hashable, Sendable, CaseIterable {
+    @frozen public enum Region: Hashable, CaseIterable {
         case europe
         case unitedStates
         case japan

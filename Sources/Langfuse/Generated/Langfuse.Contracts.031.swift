@@ -38,7 +38,7 @@ extension LangfuseContracts.API.Otel.V1.Traces {
 }
 
 extension LangfuseContracts.API.Otel.V1.Traces.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xLangfuseIngestionVersion: String?
 
         public init(xLangfuseIngestionVersion: String? = nil) {
