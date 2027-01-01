@@ -1,3 +1,4 @@
+import Coder_Macros
 public import Form
 public import Form_Macros
 public import HTTP
@@ -96,12 +97,21 @@ extension LangfuseContracts.API.Unstable.Dashboards.Request {
         public var description: String?
         public var definition: Langfuse.UnstableDashboardDefinition?
         public var filters: [Langfuse.UnstableDashboardWidgetFilter]?
+        @Named("defaultDateRange")
+        public var defaultDateRange: String?
 
-        public init(name: String, description: String? = nil, definition: Langfuse.UnstableDashboardDefinition? = nil, filters: [Langfuse.UnstableDashboardWidgetFilter]? = nil) {
+        public init(
+            name: String,
+            description: String? = nil,
+            definition: Langfuse.UnstableDashboardDefinition? = nil,
+            filters: [Langfuse.UnstableDashboardWidgetFilter]? = nil,
+            defaultDateRange: String? = nil
+        ) {
             self.name = name
             self.description = description
             self.definition = definition
             self.filters = filters
+            self.defaultDateRange = defaultDateRange
         }
     }
 }
@@ -113,12 +123,21 @@ extension LangfuseContracts.API.Unstable.Dashboards.Request {
         public var description: String?
         public var definition: Langfuse.UnstableDashboardDefinition?
         public var filters: [Langfuse.UnstableDashboardWidgetFilter]?
+        @Named("defaultDateRange")
+        public var defaultDateRange: String?
 
-        public init(name: String? = nil, description: String? = nil, definition: Langfuse.UnstableDashboardDefinition? = nil, filters: [Langfuse.UnstableDashboardWidgetFilter]? = nil) {
+        public init(
+            name: String? = nil,
+            description: String? = nil,
+            definition: Langfuse.UnstableDashboardDefinition? = nil,
+            filters: [Langfuse.UnstableDashboardWidgetFilter]? = nil,
+            defaultDateRange: String? = nil
+        ) {
             self.name = name
             self.description = description
             self.definition = definition
             self.filters = filters
+            self.defaultDateRange = defaultDateRange
         }
     }
 }

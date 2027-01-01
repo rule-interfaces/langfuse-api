@@ -1043,7 +1043,11 @@
     },
     "Langfuse.UnstableDashboardMultiQueryDisplay.TimeBuckets": {
       "auto": "auto",
-      "dashboard": "dashboard"
+      "dashboard": "dashboard",
+      "day": "day",
+      "hour": "hour",
+      "month": "month",
+      "week": "week"
     },
     "Langfuse.UnstableDashboardMultiQueryFormula.Format": {
       "number": "number",

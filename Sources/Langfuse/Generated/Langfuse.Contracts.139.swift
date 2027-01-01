@@ -18,11 +18,12 @@ extension Langfuse.Path.Unstable.Dashboard {
         name: String? = nil,
         description: String? = nil,
         definition: Langfuse.UnstableDashboardDefinition? = nil,
-        filters: [Langfuse.UnstableDashboardWidgetFilter]? = nil
+        filters: [Langfuse.UnstableDashboardWidgetFilter]? = nil,
+        defaultDateRange: String? = nil
     ) async throws(Langfuse.Failure) -> Langfuse.UnstableDashboard {
         try await self.contract.unstable.dashboards.update(
             dashboardId: self.dashboardId,
-            LangfuseContracts.API.Unstable.Dashboards.Request.Update(name: name, description: description, definition: definition, filters: filters)
+            LangfuseContracts.API.Unstable.Dashboards.Request.Update(name: name, description: description, definition: definition, filters: filters, defaultDateRange: defaultDateRange)
         )
     }
 

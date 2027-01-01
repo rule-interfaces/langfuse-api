@@ -19,8 +19,11 @@ extension Langfuse.Path.Unstable.Dashboards {
         name: String,
         description: String? = nil,
         definition: Langfuse.UnstableDashboardDefinition? = nil,
-        filters: [Langfuse.UnstableDashboardWidgetFilter]? = nil
+        filters: [Langfuse.UnstableDashboardWidgetFilter]? = nil,
+        defaultDateRange: String? = nil
     ) async throws(Langfuse.Failure) -> Langfuse.UnstableDashboard {
-        try await self.contract.unstable.dashboards.create(LangfuseContracts.API.Unstable.Dashboards.Request.Create(name: name, description: description, definition: definition, filters: filters))
+        try await self.contract.unstable.dashboards.create(
+            LangfuseContracts.API.Unstable.Dashboards.Request.Create(name: name, description: description, definition: definition, filters: filters, defaultDateRange: defaultDateRange)
+        )
     }
 }

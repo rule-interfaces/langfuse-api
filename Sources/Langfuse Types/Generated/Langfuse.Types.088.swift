@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct UnstableDashboard: Hashable, Sendable, JSON.Coded {
         public var id: String
         @Named("createdAt")
@@ -17,6 +17,8 @@ extension Langfuse {
         public var description: String
         public var definition: Langfuse.UnstableDashboardDefinition
         public var filters: [Langfuse.UnstableDashboardWidgetFilter]
+        @Named("defaultDateRange")
+        public var defaultDateRange: String?
 
         public init(
             id: String,
@@ -25,7 +27,8 @@ extension Langfuse {
             name: String,
             description: String,
             definition: Langfuse.UnstableDashboardDefinition,
-            filters: [Langfuse.UnstableDashboardWidgetFilter]
+            filters: [Langfuse.UnstableDashboardWidgetFilter],
+            defaultDateRange: String? = nil
         ) {
             self.id = id
             self.createdAt = createdAt
@@ -34,6 +37,7 @@ extension Langfuse {
             self.description = description
             self.definition = definition
             self.filters = filters
+            self.defaultDateRange = defaultDateRange
         }
     }
 }

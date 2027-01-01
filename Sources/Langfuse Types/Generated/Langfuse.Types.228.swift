@@ -83,6 +83,10 @@ extension Langfuse.UnstableDashboardMultiQueryDisplay.TimeBuckets {
             switch rawValue {
             case "auto": .auto
             case "dashboard": .dashboard
+            case "hour": .hour
+            case "day": .day
+            case "week": .week
+            case "month": .month
             default: .other(rawValue)
             }
     }
@@ -93,6 +97,10 @@ extension Langfuse.UnstableDashboardMultiQueryDisplay.TimeBuckets {
         switch self {
         case .auto: "auto"
         case .dashboard: "dashboard"
+        case .hour: "hour"
+        case .day: "day"
+        case .week: "week"
+        case .month: "month"
         case .other(let value): value
         }
     }
@@ -117,6 +125,10 @@ extension Langfuse.UnstableDashboardMultiQueryDisplay {
     public enum TimeBuckets: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case auto
         case dashboard
+        case hour
+        case day
+        case week
+        case month
         case other(String)
     }
 }
