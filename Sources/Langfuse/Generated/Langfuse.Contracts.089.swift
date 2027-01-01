@@ -13,6 +13,7 @@ extension Langfuse.Path.V2 {
 }
 
 extension Langfuse.Path.V2.Prompts {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(
         name: String? = nil,
         label: String? = nil,

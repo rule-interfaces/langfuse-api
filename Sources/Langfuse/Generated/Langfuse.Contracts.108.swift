@@ -12,7 +12,10 @@ extension Langfuse.Path.Otel.V1 {
 }
 
 extension Langfuse.Path.Otel.V1.Traces {
-    public func create(_ headers: LangfuseContracts.API.Otel.V1.Traces.Request.CreateHeaders, _ request: LangfuseContracts.API.Otel.V1.Traces.Request.Create) async throws(Langfuse.Failure) -> JSON {
-        try await self.contract.otel.v1.traces.create(headers, request)
+    public func create(resourceSpans: [Langfuse.OtelResourceSpan], xLangfuseIngestionVersion: String? = nil) async throws(Langfuse.Failure) -> JSON {
+        try await self.contract.otel.v1.traces.create(
+            LangfuseContracts.API.Otel.V1.Traces.Request.CreateHeaders(xLangfuseIngestionVersion: xLangfuseIngestionVersion),
+            LangfuseContracts.API.Otel.V1.Traces.Request.Create(resourceSpans: resourceSpans)
+        )
     }
 }

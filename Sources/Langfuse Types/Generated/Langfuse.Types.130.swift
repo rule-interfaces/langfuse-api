@@ -78,6 +78,7 @@ extension Langfuse {
         public var tags: [String]?
         public var release: String?
 
+        @inline(never)
         public init(
             id: String,
             startTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,

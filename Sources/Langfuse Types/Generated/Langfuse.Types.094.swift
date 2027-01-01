@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct UnstableRefreshTopicMapResponse: Hashable, Sendable, JSON.Coded {
         @Named("mapId")
         public var mapId: String

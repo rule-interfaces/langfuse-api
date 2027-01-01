@@ -6,7 +6,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Langfuse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PromptMetaV3: Hashable, Sendable, JSON.Coded {
         public var name: String
         public var type: Langfuse.PromptMetaV3.TypeValue

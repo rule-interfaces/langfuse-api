@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension Langfuse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct UnstableTopicMapRefreshAttempt: Hashable, Sendable, JSON.Coded {
         @Named("facetVersion")
         public var facetVersion: Int64

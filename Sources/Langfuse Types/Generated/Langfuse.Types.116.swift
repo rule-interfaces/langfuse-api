@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension Langfuse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct EvaluatorAssignment: Hashable, Sendable, JSON.Coded {
         @Named("evaluatorId")
         public var evaluatorId: String

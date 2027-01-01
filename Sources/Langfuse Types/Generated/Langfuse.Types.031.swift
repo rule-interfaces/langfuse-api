@@ -182,7 +182,7 @@ extension Langfuse.Evaluator {
 }
 
 extension Langfuse.Evaluator {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct LlmAsJudgeEvaluator: Hashable, Sendable, JSON.Coded {
         public let type: Langfuse.Evaluator.LlmAsJudgeEvaluator.TypeValue
         public var prompt: [Langfuse.EvaluatorChatMessage]
@@ -313,7 +313,7 @@ extension Langfuse.Evaluator {
 }
 
 extension Langfuse.Evaluator {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CodeEvaluator: Hashable, Sendable, JSON.Coded {
         public let type: Langfuse.Evaluator.CodeEvaluator.TypeValue
         @Named("sourceCode")
@@ -428,7 +428,7 @@ extension Langfuse.Evaluator {
 }
 
 extension Langfuse.Evaluator {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DecisionModelEvaluator: Hashable, Sendable, JSON.Coded {
         public let type: Langfuse.Evaluator.DecisionModelEvaluator.TypeValue
         public var questions: [Langfuse.DecisionModelQuestion]

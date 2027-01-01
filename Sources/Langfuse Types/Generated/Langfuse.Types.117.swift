@@ -97,7 +97,7 @@ extension Langfuse.EvaluatorVersion {
 }
 
 extension Langfuse.EvaluatorVersion {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct LlmAsJudgeEvaluatorVersion: Hashable, Sendable, JSON.Coded {
         public let type: Langfuse.EvaluatorVersion.LlmAsJudgeEvaluatorVersion.TypeValue
         public var prompt: [Langfuse.EvaluatorChatMessage]

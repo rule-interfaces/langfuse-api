@@ -1,5 +1,6 @@
 {
   "namespace": "Langfuse",
+  "description": "Tests/Fixtures/openapi.yml",
   "root": "/api/public",
   "operations": {
     "PUT /api/public/organizations/audit-log-export": "upsert",
