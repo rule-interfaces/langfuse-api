@@ -39,13 +39,13 @@ extension Langfuse.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Langfuse.Failure.Explanation.coder.serialize(Langfuse.Failure.Explanation(message: reason, code: code), into: &text)
+            text = try Langfuse.Failure.Explanation.coder.serialize(Langfuse.Failure.Explanation(message: reason, code: code))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
