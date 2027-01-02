@@ -39,6 +39,10 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+The description names the project id as the user name. For a key of a project the server takes the public key, so `Langfuse.client(at:public:secret:over:)` sends that. The server takes one score or a list at `POST /api/public/scores`, where the description states only the list, so the body is a choice of the two. The other corrections are in `Tests/Fixtures/profile.json`. `swift run --traits Generator "Langfuse Generator" generate --description Tests/Fixtures/openapi.yml` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Langfuse` (library)
